@@ -49,13 +49,25 @@ h1,h2,h3,p,dl,dd{margin:0}
 
 .local .wrap{display:flex;flex-direction:column;gap:48px}
 .local .heading p{font-size:16px;line-height:1.9;color:var(--sub)}
-.local + .company{border-top:1px solid var(--line)}
-.card-link{background:#fff;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
-.card-link:hover{color:var(--ink);border-color:var(--accent);box-shadow:0 2px 12px rgba(26,36,51,.08)}
-.card-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.card .tag{align-self:flex-start;font-size:13px;font-weight:500;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 12px}
-.card .more{margin-top:auto;font-size:15px;font-weight:700;color:var(--accent)}
+/* 文節の切れ目（<wbr>）だけで改行する */
+.phrase{word-break:keep-all;overflow-wrap:anywhere}
+/* サービス一覧：1件＝1行。増えたら <li class="service"> を足す */
+.service-list{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:6px}
+.service{display:flex;flex-wrap:wrap;align-items:center;gap:32px 48px;padding:40px 48px}
+.service + .service{border-top:1px solid var(--line)}
+.service-body{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.service-head{display:flex;flex-direction:column;gap:8px}
+.service-status{font-size:14px;font-weight:500;color:var(--sub)}
+.service h3{font-size:28px;font-weight:700;line-height:1.4}
+.service-body > p{max-width:36em;font-size:16px;line-height:1.8;color:var(--sub)}
+.service-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.service-points{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:16px;font-weight:500;line-height:1.5}
+.service-points li{display:flex;align-items:center;gap:8px}
+.service-note{font-size:14px;line-height:1.7;color:var(--sub)}
+.service .btn{flex:0 0 auto;gap:8px;height:52px;padding:0 28px}
+.service .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
+.company{background:#fff}
 .company .wrap{display:flex;gap:80px}
 .company .heading{width:320px;flex-shrink:0}
 .profile{flex-grow:1;display:grid;grid-template-columns:200px 1fr;font-size:16px;line-height:1.8}
@@ -122,6 +134,15 @@ h1,h2,h3,p,dl,dd{margin:0}
   .cards{grid-template-columns:1fr;gap:20px}
   .card{padding:32px 24px}
   .card h3{font-size:20px}
+  .local .heading p{line-height:1.75}
+  .service-list{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);border-left:none;border-right:none;border-radius:0}
+  .service{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:24px;padding:32px var(--pad)}
+  .service-body{flex:0 0 auto}
+  .service h3{font-size:22px}
+  .service-body > p{max-width:none;line-height:1.75}
+  .service-meta{flex-direction:column;align-items:flex-start;gap:10px;margin-top:8px;padding:16px 20px;background:#eef2f7;border-radius:4px}
+  .service-points{gap:8px 20px}
+  .service .btn{justify-content:center}
   .profile{grid-template-columns:1fr}
   .profile dt{padding-bottom:0;font-size:14px;color:var(--sub)}
   .profile dd{border-top:none;padding-top:4px}
