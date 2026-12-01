@@ -60,10 +60,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .service-status{font-size:14px;font-weight:500;color:var(--sub)}
 .service h3{font-size:28px;font-weight:700;line-height:1.4}
 .service-body > p{max-width:36em;font-size:16px;line-height:1.8;color:var(--sub)}
-.service-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
-.service-points{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:16px;font-weight:500;line-height:1.5}
-.service-points li{display:flex;align-items:center;gap:8px}
-.service-note{font-size:14px;line-height:1.7;color:var(--sub)}
+.service-body > .service-note{font-size:14px;line-height:1.7}
 .service .btn{flex:0 0 auto;gap:8px;height:52px;padding:0 28px}
 .service .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
@@ -140,8 +137,6 @@ h1,h2,h3,p,dl,dd{margin:0}
   .service-body{flex:0 0 auto}
   .service h3{font-size:22px}
   .service-body > p{max-width:none;line-height:1.75}
-  .service-meta{flex-direction:column;align-items:flex-start;gap:10px;margin-top:8px;padding:16px 20px;background:#eef2f7;border-radius:4px}
-  .service-points{gap:8px 20px}
   .service .btn{justify-content:center}
   .profile{grid-template-columns:1fr}
   .profile dt{padding-bottom:0;font-size:14px;color:var(--sub)}
