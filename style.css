@@ -47,6 +47,15 @@ h1,h2,h3,p,dl,dd{margin:0}
 .card h3{font-size:24px;font-weight:700}
 .card p{font-size:16px;line-height:1.9;color:var(--sub)}
 
+.local .wrap{display:flex;flex-direction:column;gap:48px}
+.local .heading p{font-size:16px;line-height:1.9;color:var(--sub)}
+.local + .company{border-top:1px solid var(--line)}
+.card-link{background:#fff;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.card-link:hover{color:var(--ink);border-color:var(--accent);box-shadow:0 2px 12px rgba(26,36,51,.08)}
+.card-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card .tag{align-self:flex-start;font-size:13px;font-weight:500;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 12px}
+.card .more{margin-top:auto;font-size:15px;font-weight:700;color:var(--accent)}
+
 .company .wrap{display:flex;gap:80px}
 .company .heading{width:320px;flex-shrink:0}
 .profile{flex-grow:1;display:grid;grid-template-columns:200px 1fr;font-size:16px;line-height:1.8}
@@ -103,7 +112,7 @@ h1,h2,h3,p,dl,dd{margin:0}
   :root{--pad:20px}
   .site-header .wrap{height:auto;padding-top:16px;padding-bottom:16px;flex-direction:column;align-items:flex-start;gap:12px}
   .brand span{font-size:18px}
-  .nav{gap:24px;font-size:14px}
+  .nav{gap:20px;font-size:14px;flex-wrap:wrap}
   .hero .wrap{min-height:0;padding-top:56px;padding-bottom:140px;gap:24px}
   .hero h1{font-size:28px}
   .hero p{font-size:16px}
