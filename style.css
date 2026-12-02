@@ -145,7 +145,7 @@ h1,h2,h3,p,dl,dd{margin:0}
   :root{--pad:20px}
   .site-header .wrap{height:auto;padding-top:16px;padding-bottom:16px;flex-direction:column;align-items:flex-start;gap:12px}
   .brand span{font-size:18px}
-  .nav{gap:20px;font-size:14px;flex-wrap:wrap}
+  .nav{gap:8px 20px;font-size:14px;flex-wrap:wrap}
   .hero .wrap{min-height:0;padding-top:56px;padding-bottom:140px;gap:24px}
   .hero h1{font-size:28px}
   .hero p{font-size:16px}
@@ -162,6 +162,7 @@ h1,h2,h3,p,dl,dd{margin:0}
   .service h3{font-size:22px}
   .service-body > p{max-width:none;line-height:1.75}
   .service .btn{justify-content:center}
+  .apps{padding-bottom:0}
   .apps .wrap::after{margin-top:16px}
   .app-list{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);border-left:none;border-right:none;border-radius:0}
   .app{gap:28px;padding:32px var(--pad)}
