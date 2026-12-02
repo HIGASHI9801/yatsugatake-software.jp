@@ -64,6 +64,30 @@ h1,h2,h3,p,dl,dd{margin:0}
 .service .btn{flex:0 0 auto;gap:8px;height:52px;padding:0 28px}
 .service .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
+/* 公開中のアプリ：1件＝1行。増えたら <li class="app"> を足す */
+.apps{background:#fff;padding-bottom:0}
+.apps .wrap{display:flex;flex-direction:column;gap:48px}
+/* 下の会社概要も白なので、間に線を引く */
+.apps .wrap::after{content:"";border-top:1px solid var(--line);margin-top:48px}
+.apps .heading p{font-size:16px;line-height:1.9;color:var(--sub)}
+.app-list{list-style:none;margin:0;padding:0;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.app{display:flex;flex-direction:column;gap:36px;padding:48px}
+.app + .app{border-top:1px solid var(--line)}
+.app-head{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px}
+.app-icon{width:64px;height:64px;flex:0 0 auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.app-title{display:flex;flex-direction:column;gap:6px;min-width:0}
+.app-status{font-size:14px;font-weight:500;color:var(--sub)}
+.app h3{font-size:28px;font-weight:700;line-height:1.4}
+.app-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px}
+.app-col{display:flex;flex-direction:column;gap:12px}
+.app-kicker{font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.app-lead{font-size:22px;font-weight:700;line-height:1.7}
+.app-col > .phrase{font-size:16px;line-height:1.8;color:var(--sub)}
+.app-foot{display:flex;justify-content:flex-end;padding-top:28px;border-top:1px solid var(--line)}
+.store-badge{display:inline-flex;line-height:0}
+.store-badge img{display:block;width:176px;height:52px}
+.store-badge:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
 .company{background:#fff}
 .company .wrap{display:flex;gap:80px}
 .company .heading{width:320px;flex-shrink:0}
@@ -138,6 +162,16 @@ h1,h2,h3,p,dl,dd{margin:0}
   .service h3{font-size:22px}
   .service-body > p{max-width:none;line-height:1.75}
   .service .btn{justify-content:center}
+  .apps .wrap::after{margin-top:16px}
+  .app-list{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);border-left:none;border-right:none;border-radius:0}
+  .app{gap:28px;padding:32px var(--pad)}
+  .app-head{flex-wrap:nowrap;gap:14px}
+  .app-icon{width:56px;height:56px;border-radius:12px}
+  .app h3{font-size:22px}
+  .app-cols{grid-template-columns:1fr;gap:28px}
+  .app-lead{font-size:19px}
+  .app-col > .phrase{line-height:1.75}
+  .app-foot{justify-content:center}
   .profile{grid-template-columns:1fr}
   .profile dt{padding-bottom:0;font-size:14px;color:var(--sub)}
   .profile dd{border-top:none;padding-top:4px}
