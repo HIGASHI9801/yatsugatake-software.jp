@@ -49,6 +49,8 @@ h1,h2,h3,p,dl,dd{margin:0}
 
 .local .wrap{display:flex;flex-direction:column;gap:48px}
 .local .heading p{font-size:16px;line-height:1.9;color:var(--sub)}
+.web{padding-top:0}
+.web .wrap::before{content:"";border-top:1px solid var(--line);margin-bottom:48px}
 /* 文節の切れ目（<wbr>）だけで改行する */
 .phrase{word-break:keep-all;overflow-wrap:anywhere}
 /* サービス一覧：1件＝1行。増えたら <li class="service"> を足す */
