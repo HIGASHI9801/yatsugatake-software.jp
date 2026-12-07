@@ -468,9 +468,8 @@ html[data-phase=dawn],html[data-phase=dusk],html[data-phase=night]{--c-ink:#fff;
 html[data-phase=day][data-weather=rain],html[data-phase=day][data-weather=snow]{--c-sub:#2f3a4a}
 
 /* ヘッダー：上は藍、下の1/3で空のいちばん上の色へ */
-/* ヘッダーは低いので、ヘッダーの中だけでつなぐと影の帯に見える。ヘッダーの下端から空の上のほうへ、なめらかに長く（約160px）つなぐ */
+/* ヘッダーはいつも藍。空とはグラデーションでつながず、そのまま切り替える */
 .site-header.on-sky{background:var(--brand);border-bottom:0;position:relative;z-index:3;box-shadow:0 1px 0 var(--brand)}
-.hero::before{content:"";position:absolute;left:0;right:0;top:-1px;height:170px;pointer-events:none;background:linear-gradient(var(--brand) 0,color-mix(in srgb,var(--brand) 78%,transparent) 22%,color-mix(in srgb,var(--brand) 45%,transparent) 48%,color-mix(in srgb,var(--brand) 16%,transparent) 76%,transparent 100%)}
 .site-header.on-sky .brand,.site-header.on-sky .nav a{color:#fff}
 .site-header.on-sky .brand svg{stroke:#fff}
 .site-header.on-sky .nav a:hover{color:#f3d58a}
