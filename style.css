@@ -470,3 +470,9 @@ html[data-sky-dark="1"] .site-header.on-sky .brand svg{stroke:#fff}
 html[data-sky-dark="1"] .site-header.on-sky .nav a:hover{color:#f3d58a}
 /* 雲・太陽・月はヘッダーの下から（メニューの文字に重ならないように） */
 html.sky-head .hero-sky{top:var(--hh)}
+
+/* 事業内容のカード：右上に、やつぼしの胸の星（北斗七星と輔星）を星座として */
+.card{position:relative}
+.yb-mark{position:absolute;pointer-events:none}
+.m-star{right:30px;top:34px;width:120px}
+@media (max-width:640px){.m-star{width:84px;right:20px;top:24px}}
