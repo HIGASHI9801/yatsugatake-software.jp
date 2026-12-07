@@ -1,4 +1,4 @@
-// トップの空とやつぼし。やつぼしリレーの /api/status を読み、
+// トップの空とやつぼし。やつぼしはこびの /api/status を読み、
 // 時間帯（data-phase）・天気（data-weather）・様子（data-mood）と吹き出しを更新する
 (() => {
   const ORIGIN = "https://yatsuboshi.yatsugatake-software.jp";

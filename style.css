@@ -315,7 +315,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .hero[data-mood=moving] .hero-caption:after{display:none}
 .hero-caption .hc-text{display:block}
 .hero-caption .hc-link{font-size:13px}
-/* 吹き出しのどこを押しても、やつぼしリレーが開く */
+/* 吹き出しのどこを押しても、やつぼしはこびが開く */
 .hero-caption .hc-link:before{content:"";position:absolute;inset:0;border-radius:14px}
 .hero-caption:hover{box-shadow:0 4px 16px rgba(23,43,87,.2)}
 .hero-caption .hc-credit{display:block;font-size:11px;color:var(--sub)}
