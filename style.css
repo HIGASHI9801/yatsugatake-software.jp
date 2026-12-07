@@ -457,7 +457,6 @@ h1,h2,h3,p,dl,dd{margin:0}
 /* 夜空の上のやつぼしは、ふちを少し明るく */
 .contact .yb-mini,.site-footer .yb-mini{filter:drop-shadow(0 0 1.5px rgba(251,252,254,.85)) drop-shadow(0 0 6px rgba(243,213,138,.35))}
 @media (max-width:640px){
-  .site-footer .yb-mini{top:30px!important;right:20px!important;width:44px!important}
   .site-footer .yb-mini.nest{top:-62px!important;left:12px!important;right:auto!important;width:54px!important}
   .contact .wrap{padding-bottom:24px}
 }
