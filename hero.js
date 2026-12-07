@@ -95,6 +95,10 @@
     caption.hidden = false;
   }
 
+  // ページのところどころにいるやつぼし：丘のやつぼしの絵を写す
+  const art = hero.querySelector(".hero-bird .hb");
+  if (art) for (const el of document.querySelectorAll("[data-yb]")) el.append(art.cloneNode(true));
+
   hero.dataset.season = seasonOf();
   setSky(null);
   load();
