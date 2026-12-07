@@ -258,7 +258,10 @@ h1,h2,h3,p,dl,dd{margin:0}
 .hero[data-phase=night][data-weather=cloudy] h1,.hero[data-phase=night][data-weather=rain] h1{text-shadow:0 2px 12px rgba(0,0,0,.4)}
 
 /* 手前の丘と、やつぼし */
-.hero-ground{position:absolute;right:0;bottom:0;width:560px;height:130px;z-index:1}
+.hero-ground{position:absolute;right:0;bottom:0;width:560px;height:130px;z-index:3;pointer-events:none}
+/* 吹き出しは文字の層（.wrap）より手前に出して、リンクを押せるように */
+.hero-caption{pointer-events:auto}
+.hg-art{position:absolute;right:0;bottom:0;width:560px;height:130px}
 .knoll{position:absolute;inset:0;width:100%;height:100%}
 .k-back{fill:#a9bd96}.k-front{fill:#8fa77c}.k-grass path{stroke:#6f8a5c;stroke-width:2;stroke-linecap:round;fill:none}
 .k-back,.k-front{transition:fill 1.2s}
@@ -332,15 +335,84 @@ h1,h2,h3,p,dl,dd{margin:0}
 @keyframes hb-cross{from{transform:translate(-120px,0)}50%{transform:translate(50vw,-20px)}to{transform:translate(calc(100vw + 40px),0)}}
 @media (prefers-reduced-motion:reduce){.hero *{animation:none!important}}
 
+
+/* ===== 背景の場面（data-scene）・季節（data-season）・遠くの山・野辺山（data-nobeyama） ===== */
+.hero-scene{position:absolute;right:0;bottom:0;width:560px;height:260px;overflow:visible}
+.sc-prop{display:none}
+.hero[data-scene=station] .sc-station,.hero[data-scene=roadside] .sc-roadside,.hero[data-scene=office] .sc-office,
+.hero[data-scene=summit] .sc-summit,.hero[data-scene=ranch] .sc-ranch,.hero[data-scene=shrine] .sc-shrine,.hero[data-scene=crossing] .sc-crossing{display:inline}
+.hero[data-phase=dusk] .hero-scene,.hero[data-phase=dawn] .hero-scene{filter:brightness(.82) saturate(.85)}
+.hero[data-phase=night] .hero-scene,.hero[data-phase=night] .hero-rail{filter:brightness(.42) saturate(.6)}
+.hero[data-weather=rain] .hero-scene{filter:saturate(.75) brightness(.92)}
+/* 信号は 青→黄→赤 */
+.sc-crossing .sig-g{animation:sig-g 14s steps(1) infinite}.sc-crossing .sig-y{animation:sig-y 14s steps(1) infinite}.sc-crossing .sig-r{animation:sig-r 14s steps(1) infinite}
+@keyframes sig-g{0%{opacity:1}55%,100%{opacity:.18}}
+@keyframes sig-y{0%{opacity:.18}55%{opacity:1}65%,100%{opacity:.18}}
+@keyframes sig-r{0%,65%{opacity:.18}65.01%,100%{opacity:1}}
+.sc-flag{transform-box:fill-box;transform-origin:0 50%;animation:sc-flag 3s ease-in-out infinite}
+@keyframes sc-flag{0%,100%{transform:skewY(0)}50%{transform:skewY(-6deg) scaleX(.92)}}
+.sc-cow{transform-box:fill-box}
+/* 山頂：丘は岩場、木はない、下は雲海 */
+.hero[data-scene=summit] .k-back{fill:#a19d95}.hero[data-scene=summit] .k-front{fill:#8a867e}.hero[data-scene=summit] .k-grass,.hero[data-scene=summit] .sc-trees,.hero[data-scene=summit] .sc-sunflowers{display:none}
+.hero[data-scene=summit][data-phase=night] .k-back{fill:#2a3350}.hero[data-scene=summit][data-phase=night] .k-front{fill:#1f2740}
+.hero[data-scene=summit][data-phase=dusk] .k-back{fill:#8a7d8f}.hero[data-scene=summit][data-phase=dusk] .k-front{fill:#6e6278}
+.hero[data-scene=summit][data-weather=snow] .k-back{fill:#eef2f6}.hero[data-scene=summit][data-weather=snow] .k-front{fill:#dfe5ec}
+.hero-unkai{display:none;position:absolute;left:0;bottom:0;width:100%;height:150px}
+.hero[data-scene=summit] .hero-unkai{display:block;animation:unkai 18s ease-in-out infinite alternate}
+.hero[data-scene=summit][data-phase=dusk] .hero-unkai{filter:sepia(.35) hue-rotate(-20deg) brightness(.95)}
+.hero[data-scene=summit][data-phase=dawn] .hero-unkai{filter:sepia(.25) hue-rotate(-30deg)}
+.hero[data-scene=summit][data-phase=night] .hero-unkai{filter:brightness(.38) saturate(.5)}
+@keyframes unkai{from{transform:translateX(0)}to{transform:translateX(-24px)}}
+/* 駅：ときどき2両の列車が通る */
+.hero-rail{display:none;position:absolute;left:0;right:0;bottom:10px;height:40px;border-bottom:3px solid rgba(90,96,104,.55)}
+.hero[data-scene=station] .hero-rail{display:block}
+.hero-rail .train{position:absolute;left:0;bottom:0;width:190px;height:34px;animation:train 32s linear infinite;animation-delay:-6s}
+@keyframes train{0%{transform:translateX(100vw)}45%,100%{transform:translateX(-220px)}}
+.hero[data-phase=night] .hero-rail .win{fill:#ffd978}
+/* 木：カラマツと白樺。季節で色が変わる。4月は桜 */
+.t-larch-leaf{fill:#5f8f4a}.t-birch-leaf{fill:#79a85a}
+.t-bare,.t-sakura,.sc-sunflowers{display:none}
+.hero[data-season=green] .t-larch-leaf{fill:#86b55a}.hero[data-season=green] .t-birch-leaf{fill:#93c46a}
+.hero[data-season=autumn] .t-larch-leaf{fill:#e0a93a}.hero[data-season=autumn] .t-birch-leaf{fill:#eccb4c}
+.hero[data-season=winter] .t-larch-leaf,.hero[data-season=winter] .t-birch-leaf{display:none}
+.hero[data-season=winter] .t-bare{display:inline}
+.hero[data-season=sakura] .t-birch{display:none}.hero[data-season=sakura] .t-sakura{display:inline}
+.hero[data-season=sakura] .t-larch-leaf{fill:#a9cf7a}
+.hero[data-season=summer] .sc-sunflowers{display:inline}
+.hero[data-weather=snow] .sc-sunflowers{display:none}
+.petals ellipse{transform-box:fill-box;animation:petal 6s linear infinite}
+.petals ellipse:nth-child(2){animation-delay:-1.5s}.petals ellipse:nth-child(3){animation-delay:-3s}.petals ellipse:nth-child(4){animation-delay:-4.5s}
+@keyframes petal{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(-30px,60px) rotate(260deg);opacity:0}}
+/* 遠くの山：富士山と南アルプス（甲斐駒）。晴れているときだけ */
+.far-fuji,.far-alps{position:absolute;display:block}
+.far-fuji{left:14%;bottom:112px;width:230px;height:97px}
+.far-alps{right:0;bottom:140px;width:44%;height:100px}
+.far{fill:#b6c6d8;transition:fill 1.2s}
+.far-fuji,.far-alps{opacity:.6;transition:opacity 1.2s}
+.hero[data-phase=dawn] .far{fill:#9d97b8}.hero[data-phase=dusk] .far{fill:#8b7ba0}.hero[data-phase=night] .far{fill:#26365e}
+.hero[data-phase=night] .far-fuji path:last-child,.hero[data-phase=night] .far-alps path:last-child{opacity:.35}
+.hero[data-weather=cloudy] .far-fuji,.hero[data-weather=cloudy] .far-alps,.hero[data-weather=rain] .far-fuji,.hero[data-weather=rain] .far-alps,.hero[data-weather=snow] .far-fuji,.hero[data-weather=snow] .far-alps{opacity:0}
+/* 野辺山の電波望遠鏡 */
+.hero-dish{display:none;position:absolute;left:42%;bottom:26px;width:64px;color:#93a6bd}
+.hero[data-nobeyama="1"] .hero-dish{display:block}
+.hero[data-phase=dusk] .hero-dish{color:#6c5f86}.hero[data-phase=night] .hero-dish{color:#3b4c74}
+.hero[data-scene=summit] .hero-dish{display:none}
+
 @media (max-width:640px){
   .hero .wrap{padding-bottom:250px}
   .sky-cloud{width:110px}.sky-cloud.c2{width:80px}.sky-cloud.c3{display:none}
   .hero[data-phase=day] .sky-sun{top:18px!important;right:6%!important;width:40px!important;height:40px!important;box-shadow:0 0 30px 14px rgba(255,226,122,.5)!important}
   .hero[data-phase=night] .sky-moon{top:18px!important;right:7%!important;width:34px!important}
   .hero[data-phase=dawn] .sky-sun,.hero[data-phase=dusk] .sky-sun{left:6%!important;right:auto!important;bottom:70px!important;width:54px!important;height:54px!important}
-  .hero-ground{width:300px;height:96px}
-  .hero-bird{left:150px;bottom:26px;width:88px}.hero-bird .hb{width:88px}
-  .hero-jizo{left:110px;bottom:36px;width:36px}.hb-jizo{width:36px}
-  .hero-caption{right:150px;bottom:100px;width:min(240px,calc(100vw - 182px));font-size:13px;padding:8px 12px}
-  .hero[data-mood=moving] .hero-caption{right:16px;width:calc(100vw - 32px)}
+  /* 丘の絵はそのまま縮める（地面と道具がずれないように） */
+  .hero-ground{width:100%;height:0}
+  .hg-art{transform:scale(.66);transform-origin:right bottom}
+  .hero-caption{right:188px;bottom:100px;width:auto;left:16px;font-size:13px;padding:8px 12px}
+  .hero[data-mood=moving] .hero-caption{right:16px}
+  .far-fuji{left:-4%;bottom:70px;width:170px;height:72px}
+  .far-alps{width:60%;bottom:70px;height:70px}
+  .hero-dish{left:4%;bottom:14px;width:40px}
+  .hero-unkai{height:90px}
+  .hero-rail{bottom:6px;height:28px}
+  .hero-rail .train{width:130px;height:23px}
 }
