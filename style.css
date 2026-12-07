@@ -461,3 +461,13 @@ h1,h2,h3,p,dl,dd{margin:0}
   .site-footer .yb-mini.nest{top:-62px!important;left:12px!important;right:auto!important;width:54px!important}
   .contact .wrap{padding-bottom:24px}
 }
+
+/* ===== トップページのヘッダー：空の上に重ねる（hero.js が高さを測ってから） ===== */
+html.sky-head .site-header.on-sky{position:absolute;top:0;left:0;right:0;z-index:5;background:transparent;border-bottom:1px solid rgba(255,255,255,.28)}
+html.sky-head .hero{padding-top:var(--hh)}
+.site-header .brand svg,.site-header .brand,.site-header .nav a{transition:color .6s,stroke .6s}
+html[data-sky-dark="1"] .site-header.on-sky .brand,html[data-sky-dark="1"] .site-header.on-sky .nav a{color:#fff}
+html[data-sky-dark="1"] .site-header.on-sky .brand svg{stroke:#fff}
+html[data-sky-dark="1"] .site-header.on-sky .nav a:hover{color:#f3d58a}
+/* 雲・太陽・月はヘッダーの下から（メニューの文字に重ならないように） */
+html.sky-head .hero-sky{top:var(--hh)}

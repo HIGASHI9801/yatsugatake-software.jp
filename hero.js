@@ -31,8 +31,21 @@
     return h >= 19 || h < 5 ? "night" : h < 7 ? "dawn" : h >= 16 ? "dusk" : "day";
   }
 
+  // トップページでは、ヘッダーを空の上に重ねる（高さを測って、その分だけ空の中身を下げる）
+  const header = document.querySelector(".site-header.on-sky");
+  const root = document.documentElement;
+  function fitHeader() {
+    if (!header) return;
+    root.style.setProperty("--hh", `${header.offsetHeight}px`);
+    root.classList.add("sky-head");
+  }
+  fitHeader();
+  addEventListener("resize", fitHeader);
+
   function setSky(sky) {
     hero.dataset.phase = PHASES.includes(sky?.phase) ? sky.phase : fallbackPhase();
+    // 明け方・夕方・夜は空が暗いので、ヘッダーの文字を白に
+    root.dataset.skyDark = ["dawn", "dusk", "night"].includes(hero.dataset.phase) ? "1" : "0";
     hero.dataset.weather = WEATHERS.includes(sky?.weather) ? sky.weather : "partly";
     // 月は空に出ているときだけ
     moon.setAttribute("d", sky && sky.moonUp === false ? "" : moonPath(sky?.moon ?? 0.5));
