@@ -31,22 +31,16 @@
     return h >= 19 || h < 5 ? "night" : h < 7 ? "dawn" : h >= 16 ? "dusk" : "day";
   }
 
-  // トップページでは、ヘッダーを空の上に重ねる（高さを測って、その分だけ空の中身を下げる）
-  const header = document.querySelector(".site-header.on-sky");
+  // ヘッダーとフッターの色を空に合わせるため、時間帯と天気をページ全体（html）にも付ける
   const root = document.documentElement;
-  function fitHeader() {
-    if (!header) return;
-    root.style.setProperty("--hh", `${header.offsetHeight}px`);
-    root.classList.add("sky-head");
-  }
-  fitHeader();
-  addEventListener("resize", fitHeader);
+  const footBird = document.querySelector(".foot-bird");
 
   function setSky(sky) {
     hero.dataset.phase = PHASES.includes(sky?.phase) ? sky.phase : fallbackPhase();
     // 明け方・夕方・夜は空が暗いので、ヘッダーの文字を白に
-    root.dataset.skyDark = ["dawn", "dusk", "night"].includes(hero.dataset.phase) ? "1" : "0";
+    root.dataset.phase = hero.dataset.phase;
     hero.dataset.weather = WEATHERS.includes(sky?.weather) ? sky.weather : "partly";
+    root.dataset.weather = hero.dataset.weather;
     // 月は空に出ているときだけ
     moon.setAttribute("d", sky && sky.moonUp === false ? "" : moonPath(sky?.moon ?? 0.5));
     if (sky?.source && sky?.station) { credit.textContent = `空：気象庁アメダス（${sky.station}）`; credit.hidden = false; }
@@ -96,6 +90,9 @@
       const s = await res.json();
       if (!s.text) throw new Error("no text");
       hero.dataset.mood = MOODS.includes(s.mood) ? s.mood : "waiting";
+      // フッターのやつぼしも、寝ている時間だけ巣で寝る（ほかの時間は起きている）
+      footBird?.classList.toggle("sleep", s.mood === "sleeping");
+      footBird?.classList.toggle("nest", s.mood === "sleeping");
       text.textContent = s.text;
       setSky(s.sky);
       setScene(s);
@@ -111,6 +108,41 @@
   // ページのところどころにいるやつぼし：丘のやつぼしの絵を写す
   const art = hero.querySelector(".hero-bird .hb");
   if (art) for (const el of document.querySelectorAll("[data-yb]")) el.append(art.cloneNode(true));
+
+  // 鼻ちょうちん：寝ているやつぼしが、5〜10分に一度ぷくぷくさせる。
+  // 破裂はひと晩に2〜3回くらい：寝ている時間（20時〜6時）は10時間で、ぷくぷくは平均7.5分に一度＝ひと晩に約80回。
+  // その3%（約2.4回）で破裂して、びっくりして寝ぼけ、また寝る
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const quick = new URLSearchParams(location.search).has("bubble"); // 確かめる用：すぐ・必ず破裂
+  function sleepers() {
+    const list = [];
+    if (hero.dataset.mood === "sleeping") list.push(hero.querySelector(".hero-bird"));
+    if (footBird?.classList.contains("sleep")) list.push(footBird);
+    return list.filter(Boolean);
+  }
+  async function bubbleLoop() {
+    for (;;) {
+      await wait(quick ? 1500 : 300000 + Math.random() * 300000);
+      if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) continue;
+      const birds = sleepers();
+      if (!birds.length) continue;
+      const bird = quick ? birds[0] : birds[Math.floor(Math.random() * birds.length)];
+      bird.classList.add("bubbling");
+      await wait(quick ? 4000 : 5000 + Math.random() * 5000);
+      bird.classList.remove("bubbling");
+      if (quick || Math.random() < 0.03) {
+        // 破裂 → びっくり（目がまん丸） → 寝ぼけ（まぶた半分） → また寝る
+        bird.classList.add("popping", "startled");
+        await wait(450);
+        bird.classList.remove("popping");
+        await wait(500);
+        bird.classList.replace("startled", "drowsy");
+        await wait(1900);
+        bird.classList.remove("drowsy");
+      }
+    }
+  }
+  bubbleLoop();
 
   hero.dataset.season = seasonOf();
   setSky(null);
