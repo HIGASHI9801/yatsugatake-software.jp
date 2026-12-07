@@ -457,7 +457,6 @@ h1,h2,h3,p,dl,dd{margin:0}
 /* 夜空の上のやつぼしは、ふちを少し明るく */
 .contact .yb-mini,.site-footer .yb-mini{filter:drop-shadow(0 0 1.5px rgba(251,252,254,.85)) drop-shadow(0 0 6px rgba(243,213,138,.35))}
 @media (max-width:640px){
-  .site-footer .yb-mini{top:30px!important;right:20px!important;width:44px!important}
   .site-footer .yb-mini.nest{top:-62px!important;left:12px!important;right:auto!important;width:54px!important}
   .contact .wrap{padding-bottom:24px}
 }
@@ -471,3 +470,9 @@ html[data-sky-dark="1"] .site-header.on-sky .brand svg{stroke:#fff}
 html[data-sky-dark="1"] .site-header.on-sky .nav a:hover{color:#f3d58a}
 /* 雲・太陽・月はヘッダーの下から（メニューの文字に重ならないように） */
 html.sky-head .hero-sky{top:var(--hh)}
+
+/* 事業内容のカード：右上に、やつぼしの胸の星（北斗七星と輔星）を星座として */
+.card{position:relative}
+.yb-mark{position:absolute;pointer-events:none}
+.m-star{right:30px;top:34px;width:120px}
+@media (max-width:640px){.m-star{width:84px;right:20px;top:24px}}
