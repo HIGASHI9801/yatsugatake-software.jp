@@ -42,6 +42,15 @@ h1,h2,h3,p,dl,dd{margin:0}
 @media (max-width:1180px){
   .hero-window{position:static;transform:none;width:auto;max-width:300px;align-self:center}
 }
+/* スマホ：丸い窓は横長のカード（中身は window.js が切り替える）。ボタンと同じ左端にそろえる */
+@media (max-width:640px){
+  /* ボタンは同じ幅で横に2つ並べ、下のやつぼしのカードと左右の端をそろえる */
+  .hero p{word-break:auto-phrase;text-wrap:pretty}
+  .hero .buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+  .hero .buttons .btn{justify-content:center;height:52px;padding:0 8px;font-size:15px}
+  .hero-window{align-self:stretch;max-width:none;margin-top:0}
+  #yatsuboshi-window{min-height:130px}
+}
 
 /* sections */
 .section{padding-top:96px;padding-bottom:96px}
