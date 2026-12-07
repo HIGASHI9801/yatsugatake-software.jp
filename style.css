@@ -258,7 +258,9 @@ h1,h2,h3,p,dl,dd{margin:0}
 .hero[data-phase=night][data-weather=cloudy] h1,.hero[data-phase=night][data-weather=rain] h1{text-shadow:0 2px 12px rgba(0,0,0,.4)}
 
 /* 手前の丘と、やつぼし */
-.hero-ground{position:absolute;right:0;bottom:0;width:560px;height:130px;z-index:1}
+.hero-ground{position:absolute;right:0;bottom:0;width:560px;height:130px;z-index:3;pointer-events:none}
+/* 吹き出しは文字の層（.wrap）より手前に出して、リンクを押せるように */
+.hero-caption{pointer-events:auto}
 .hg-art{position:absolute;right:0;bottom:0;width:560px;height:130px}
 .knoll{position:absolute;inset:0;width:100%;height:100%}
 .k-back{fill:#a9bd96}.k-front{fill:#8fa77c}.k-grass path{stroke:#6f8a5c;stroke-width:2;stroke-linecap:round;fill:none}
