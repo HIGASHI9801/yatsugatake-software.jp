@@ -386,15 +386,6 @@ h1,h2,h3,p,dl,dd{margin:0}
 .petals ellipse{transform-box:fill-box;animation:petal 6s linear infinite}
 .petals ellipse:nth-child(2){animation-delay:-1.5s}.petals ellipse:nth-child(3){animation-delay:-3s}.petals ellipse:nth-child(4){animation-delay:-4.5s}
 @keyframes petal{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(-30px,60px) rotate(260deg);opacity:0}}
-/* 遠くの山：富士山と南アルプス（甲斐駒）。晴れているときだけ */
-.far-fuji,.far-alps{position:absolute;display:block}
-.far-fuji{left:14%;bottom:112px;width:230px;height:97px}
-.far-alps{right:0;bottom:140px;width:44%;height:100px}
-.far{fill:#b6c6d8;transition:fill 1.2s}
-.far-fuji,.far-alps{opacity:.6;transition:opacity 1.2s}
-.hero[data-phase=dawn] .far{fill:#9d97b8}.hero[data-phase=dusk] .far{fill:#8b7ba0}.hero[data-phase=night] .far{fill:#26365e}
-.hero[data-phase=night] .far-fuji path:last-child,.hero[data-phase=night] .far-alps path:last-child{opacity:.35}
-.hero[data-weather=cloudy] .far-fuji,.hero[data-weather=cloudy] .far-alps,.hero[data-weather=rain] .far-fuji,.hero[data-weather=rain] .far-alps,.hero[data-weather=snow] .far-fuji,.hero[data-weather=snow] .far-alps{opacity:0}
 /* 野辺山の電波望遠鏡 */
 .hero-dish{display:none;position:absolute;left:42%;bottom:26px;width:64px;color:#93a6bd}
 .hero[data-nobeyama="1"] .hero-dish{display:block}
@@ -412,8 +403,6 @@ h1,h2,h3,p,dl,dd{margin:0}
   .hg-art{transform:scale(.66);transform-origin:right bottom}
   .hero-caption{right:188px;bottom:100px;width:auto;left:16px;font-size:13px;padding:8px 12px}
   .hero[data-mood=moving] .hero-caption{right:16px}
-  .far-fuji{left:-4%;bottom:70px;width:170px;height:72px}
-  .far-alps{width:60%;bottom:70px;height:70px}
   .hero-dish{left:4%;bottom:14px;width:40px}
   .hero-unkai{height:90px}
   .hero-rail{bottom:6px;height:28px}
