@@ -34,6 +34,7 @@
   // ヘッダーとフッターの色を空に合わせるため、時間帯と天気をページ全体（html）にも付ける
   const root = document.documentElement;
   const footBird = document.querySelector(".foot-bird");
+  const quick = new URLSearchParams(location.search).has("bubble"); // 確かめる用：すぐ寝て、必ず破裂
 
   function setSky(sky) {
     hero.dataset.phase = PHASES.includes(sky?.phase) ? sky.phase : fallbackPhase();
@@ -90,6 +91,8 @@
       const s = await res.json();
       if (!s.text) throw new Error("no text");
       hero.dataset.mood = MOODS.includes(s.mood) ? s.mood : "waiting";
+      // 確かめる用（?bubble=1）：昼でも寝ている姿にして、鼻ちょうちんを見られるようにする
+      if (quick) { hero.dataset.mood = "sleeping"; s.mood = "sleeping"; }
       // フッターのやつぼしも、寝ている時間だけ巣で寝る（ほかの時間は起きている）
       footBird?.classList.toggle("sleep", s.mood === "sleeping");
       footBird?.classList.toggle("nest", s.mood === "sleeping");
@@ -113,7 +116,6 @@
   // 破裂はひと晩に2〜3回くらい：寝ている時間（20時〜6時）は10時間で、ぷくぷくは平均7.5分に一度＝ひと晩に約80回。
   // その3%（約2.4回）で破裂して、びっくりして寝ぼけ、また寝る
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const quick = new URLSearchParams(location.search).has("bubble"); // 確かめる用：すぐ・必ず破裂
   function sleepers() {
     const list = [];
     if (hero.dataset.mood === "sleeping") list.push(hero.querySelector(".hero-bird"));
