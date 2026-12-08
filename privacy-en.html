@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=20261208i">
+<link rel="stylesheet" href="style.css?v=20261208p">
 </head>
 <body>
 
@@ -37,19 +37,41 @@
 </section>
 
 <article class="policy">
-<p>Yatsugatake Software Development LLC (“we”, “us”) sets out below how we handle user information in the smartphone apps we provide (the “Apps”), our web services and our website.</p>
+<p>Yatsugatake Software Development LLC (“we”, “us”) sets out below how we handle user information in the smartphone apps we provide (the “Apps”), our web services (Hokuto Gomi Calendar, Realtime Horoscope and Yatsuboshi Hakobi; the “Web Services”) and our website.</p>
 
 <section>
-<h2><span class="mincho">1.</span>Information collected by the Apps</h2>
-<p>The Apps do not collect personal information such as your name, email address or device identifiers. Your settings and records, such as your practice history, are stored only on your device and are never sent outside it, including to us.</p>
-<p>In apps that let you enter a name (Eigo Primary Moji), the name you enter is also stored only on your device and is never sent outside it.</p>
-<p>In apps that use location or photos (ParkMemo: Find My Parked Car), the location where you parked, photos you take or select, and notes you enter are stored only on your device. We never send them to our servers or to the servers of any third party. Your location is accessed only while you are using the app.</p>
-<p>Only when you use the share feature or get directions in a maps app, information such as your parking location is passed, by your own action, to the app you choose.</p>
+<h2><span class="mincho">1.</span>Our basic approach</h2>
+<p>The following applies to both the Apps and the Web Services:</p>
+<ul class="support-list">
+<li>There is no registration or sign-in. We do not collect information that identifies you, such as your name, email address, phone number or device identifiers.</li>
+<li>Your settings and records (such as the area or star sign you chose, or your practice history) are stored only on your device, in the app or in your browser.</li>
+<li>We do not show ads. We do not use advertising identifiers, and we do not track you across other companies’ apps or websites.</li>
+</ul>
+<p>Any other information we handle, and how we handle it, is described below.</p>
 </section>
 
 <section>
-<h2><span class="mincho">2.</span>Information collected by Yatsuboshi Relay</h2>
-<p>Our web service “Yatsuboshi Relay” (https://yatsuboshi.yatsugatake-software.jp/) stores the following information on our servers (Cloudflare) so that the game can work:</p>
+<h2><span class="mincho">2.</span>Information collected by the Apps</h2>
+<p>The Apps store your settings and records, such as your practice history, only on your device and never send them outside it, including to us.</p>
+<p>In apps that let you enter a name (Eigo Primary Moji), the name you enter is also stored only on your device and is never sent outside it.</p>
+<p>In apps that use location or photos (ParkMemo: Find My Parked Car), the location where you parked, photos you take or select, and notes you enter are stored only on your device. We never send them to our servers or to the servers of any third party. Your location is accessed only while you are using the app.</p>
+<p>Only when you use the share feature or get directions in a maps app, information such as your parking location is passed, by your own action, to the app you choose.</p>
+<p>The Apps do not include any external services for usage analytics or crash reporting.</p>
+</section>
+
+<section>
+<h2><span class="mincho">3.</span>Usage statistics for the Web Services</h2>
+<p>To improve Hokuto Gomi Calendar and Realtime Horoscope, we use Cloudflare Web Analytics, provided by Cloudflare, Inc., to count page views and similar usage.</p>
+<ul class="support-list">
+<li>What is counted: the pages viewed, the referring page, the type of browser, OS and device, country or region, and how long pages take to load.</li>
+<li>No cookies are used. We do not identify individual users or link your activity to other websites.</li>
+<li>We use the results only to learn which pages are viewed and how often, and to improve the services.</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="mincho">4.</span>Information collected by Yatsuboshi Hakobi</h2>
+<p>Our web service “Yatsuboshi Hakobi” (https://yatsuboshi.yatsugatake-software.jp/) stores the following information on our servers (Cloudflare) so that the game can work:</p>
 <ul class="support-list">
 <li>The location (latitude and longitude) where you picked up and dropped off Yatsuboshi, and the time</li>
 <li>The name you enter (optional; we expect a nickname)</li>
@@ -58,41 +80,53 @@
 <p>Your location is sent only at the moment you press the button to pick up or drop off. We do not collect the route you travel while carrying Yatsuboshi. Photos are resized and redrawn on your device before sending, so information in the photo such as where it was taken is not sent.</p>
 <p>The pick-up and drop-off locations and your name are shown on the public map of the service. We review photos and messages before publishing them, and may decline to publish ones that show faces, license plates, addresses or similar.</p>
 <p>To check whether a drop-off point is near a road and to show the name of the place, we retrieve map information around that point from services of the Geospatial Information Authority of Japan (vector tiles and reverse geocoder). In doing so, the approximate area or the latitude and longitude of that point is passed to the Geospatial Information Authority of Japan. We do not send your name or photos.</p>
-<p>There is no sign-in, and we do not collect information that identifies you (such as an email address or device identifier). A passphrase is stored on your device while you are carrying Yatsuboshi.</p>
+<p>A passphrase is stored on your device while you are carrying Yatsuboshi.</p>
 </section>
 
 <section>
-<h2><span class="mincho">3.</span>Advertising and tracking</h2>
-<p>The Apps and Yatsuboshi Relay do not show ads. They do not use advertising identifiers, and they do not track you across other companies’ apps or websites.</p>
+<h2><span class="mincho">5.</span>Information sent to outside services</h2>
+<p>When you use the Web Services or our website, your browser sends information to the following providers to display pages or for the purposes above. In every case this includes the information needed for communication (such as your IP address, browser type and the address of the page you are viewing).</p>
+<div class="policy-table-wrap">
+<table class="policy-table">
+<thead><tr><th>Recipient</th><th>Where it is used</th><th>Information sent</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Cloudflare, Inc. (Cloudflare Web Analytics)</td><td>Hokuto Gomi Calendar, Realtime Horoscope</td><td>Pages viewed, referrer, browser, OS and device type, page load time, etc.</td><td>Usage statistics (section 3)</td></tr>
+<tr><td>Google LLC (Google Fonts)</td><td>Realtime Horoscope, our website</td><td>Information needed for communication</td><td>Displaying fonts</td></tr>
+<tr><td>Geospatial Information Authority of Japan</td><td>Yatsuboshi Hakobi</td><td>The map area shown; the approximate area or latitude and longitude of a drop-off point</td><td>Showing the map; checking and naming places (section 4)</td></tr>
+<tr><td>jsDelivr, unpkg</td><td>Realtime Horoscope (only if the file on our own server cannot be loaded)</td><td>Information needed for communication</td><td>Loading the program that calculates the positions of celestial bodies</td></tr>
+</tbody>
+</table>
+</div>
+<p>The Web Services and our website are hosted on servers of Cloudflare, Inc. and GitHub, Inc., so the information needed for communication reaches these servers when you open a page.</p>
 </section>
 
 <section>
-<h2><span class="mincho">4.</span>External services and sharing with third parties</h2>
-<p>The Apps do not include any external services for usage analytics or crash reporting. Except as described in section 2, we do not provide your information to third parties.</p>
+<h2><span class="mincho">6.</span>Sharing with third parties</h2>
+<p>Except as described in sections 4 and 5, we do not provide your information to third parties.</p>
 </section>
 
 <section>
-<h2><span class="mincho">5.</span>Children</h2>
+<h2><span class="mincho">7.</span>Children</h2>
 <p>Because the Apps are designed not to collect personal information, children can use them safely.</p>
 </section>
 
 <section>
-<h2><span class="mincho">6.</span>Information you give us when you contact us</h2>
+<h2><span class="mincho">8.</span>Information you give us when you contact us</h2>
 <p>If you contact us by email, we use your name, email address and the content of your message only to reply to and communicate with you. We do not provide this information to third parties without your consent, except where required by law.</p>
 </section>
 
 <section>
-<h2><span class="mincho">7.</span>Deleting and accessing your data</h2>
-<p>Data in the Apps is erased from your device when you delete the app. If you would like us to delete a name, photo or message published on Yatsuboshi Relay, or to disclose, correct or delete the information you gave us when contacting us, please contact us at the address below.</p>
+<h2><span class="mincho">9.</span>Deleting and accessing your data</h2>
+<p>Data in the Apps is erased from your device when you delete the app. Settings saved by the Web Services are erased when you clear your browser’s site data. If you would like us to delete a name, photo or message published on Yatsuboshi Hakobi, or to disclose, correct or delete the information you gave us when contacting us, please contact us at the address below.</p>
 </section>
 
 <section>
-<h2><span class="mincho">8.</span>Changes to this policy</h2>
-<p>If we change this policy, we will announce the change on this page. Before adding any feature that collects information to the Apps, we will revise this policy.</p>
+<h2><span class="mincho">10.</span>Changes to this policy</h2>
+<p>If we change this policy, we will announce the change on this page. Before adding any feature that collects information to the Apps or the Web Services, or adding a new recipient of information, we will revise this policy.</p>
 </section>
 
 <section>
-<h2><span class="mincho">9.</span>Contact</h2>
+<h2><span class="mincho">11.</span>Contact</h2>
 <dl class="desk">
 <dt>Company</dt><dd>Yatsugatake Software Development LLC<br><span lang="ja">合同会社八ヶ岳ソフトウェア開発</span></dd>
 <dt>Representative</dt><dd>Yasunobu Higashi, Representative Member</dd>
@@ -103,7 +137,7 @@
 
 <p>This English version is a translation of the <a href="privacy.html" lang="ja" hreflang="ja">Japanese original</a>. If there is any difference between the two, the Japanese version prevails.</p>
 
-<p class="date">Established: November 18, 2026<br>Last updated: December 7, 2026</p>
+<p class="date">Established: November 18, 2026<br>Last updated: December 8, 2026</p>
 </article>
 </main>
 
