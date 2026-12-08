@@ -544,16 +544,10 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 .sky-stars .key-star{fill:#f3d58a}
 .sky-stars .dipper-line{stroke:#E2A62E;stroke-width:.8;opacity:.45}
 
-/* 雨の日のやつぼし：蕗の葉の下で、少しうつむいて憂鬱そう（まぶたが下がり、目線が下） */
+/* 雨の日のやつぼし：蕗の葉の下で、少しうつむいてうずくまる */
 .hb-gloom{display:none}
-.hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-eye{display:none}
-.hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-gloom{display:inline}
 .hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-head{animation:none;transform:rotate(9deg) translateY(2px)}
 /* 立たずに、その場にうずくまる（足をしまって、体を少しつぶす） */
 .hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-legs{display:none}
 .hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-body{animation:none;transform:translateY(11px) scale(1.06,.9)}
 .hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-shadow{animation:none;transform:scale(1.15)}
-/* ときどき「ぽへぇ」とため息（18秒に一度） */
-.hb-sigh{display:none}
-.hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-sigh{display:inline;transform-box:fill-box;transform-origin:0 70%;opacity:0;animation:hb-sigh 18s ease-out infinite;animation-delay:3s}
-@keyframes hb-sigh{0%{opacity:0;transform:translate(-4px,6px) scale(.3)}3%{opacity:1}10%{opacity:1;transform:translate(4px,2px) scale(1)}16%,100%{opacity:0;transform:translate(10px,-2px) scale(1.12)}}
