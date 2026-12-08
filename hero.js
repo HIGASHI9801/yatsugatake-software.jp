@@ -41,8 +41,9 @@
     root.dataset.phase = hero.dataset.phase;
     hero.dataset.weather = WEATHERS.includes(sky?.weather) ? sky.weather : "partly";
     root.dataset.weather = hero.dataset.weather;
-    // 月は空に出ているときだけ
-    moon.setAttribute("d", sky && sky.moonUp === false ? "" : moonPath(sky?.moon ?? 0.5));
+    // 月の形（満ち欠け）。空のどこに出るかは drawSky が本物の位置で決める
+    moon.setAttribute("d", moonPath(sky?.moon ?? 0.5));
+    drawSky();
     if (sky?.source && sky?.station) { credit.textContent = `空：気象庁アメダス（${sky.station}）`; credit.hidden = false; }
     else credit.hidden = true;
   }
@@ -83,6 +84,75 @@
       }
     }
   }
+
+  // ===== 本物の星空と月：北杜市の小荒間から、赤岳の方（北北東）を見た空 =====
+  // 見ている向きを画面の真ん中に、地平線を山のふもと（空の下から70px）に置く。
+  // 横も縦も同じ縮尺（1度あたりの px）。横は100度、縦は地平線から65度のうち、狭いほうに合わせる
+  const OBS = { lat: 35.899, lon: 138.351 }; // 小荒間
+  const VIEW_AZ = 12; // 小荒間から赤岳の方角（北から東へ12度）
+  const RAD = Math.PI / 180;
+  const skyBox = hero.querySelector(".hero-sky");
+  const starsSvg = hero.querySelector(".sky-stars");
+  const moonSvg = hero.querySelector(".sky-moon");
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const daysJ2000 = (t) => (t - Date.UTC(2000, 0, 1, 12)) / 86400000;
+  function altAz(raDeg, decDeg, t) {
+    const lst = (280.46061837 + 360.98564736629 * daysJ2000(t) + OBS.lon) % 360; // 地方恒星時
+    const H = (lst - raDeg) * RAD, phi = OBS.lat * RAD, dec = decDeg * RAD;
+    const alt = Math.asin(Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(H));
+    const az = Math.atan2(-Math.sin(H) * Math.cos(dec), Math.cos(phi) * Math.sin(dec) - Math.sin(phi) * Math.cos(dec) * Math.cos(H));
+    return { alt: alt / RAD, az: ((az / RAD) % 360 + 360) % 360 };
+  }
+  // 月の位置（赤経・赤緯）。誤差は0.5度くらい（画面では数px）
+  function moonRaDec(t) {
+    const d = daysJ2000(t);
+    const L = RAD * (218.316 + 13.176396 * d), M = RAD * (134.963 + 13.064993 * d), F = RAD * (93.272 + 13.22935 * d);
+    const l = L + RAD * 6.289 * Math.sin(M), b = RAD * 5.128 * Math.sin(F), e = RAD * 23.4397;
+    const ra = Math.atan2(Math.sin(l) * Math.cos(e) - Math.tan(b) * Math.sin(e), Math.cos(l));
+    const dec = Math.asin(Math.sin(b) * Math.cos(e) + Math.cos(b) * Math.sin(e) * Math.sin(l));
+    return { ra: ra / RAD, dec: dec / RAD };
+  }
+  function drawSky() {
+    const W = skyBox.clientWidth, H = skyBox.clientHeight;
+    if (!W || !H) return;
+    const horizon = H - 70;
+    const scale = Math.min(W / 100, horizon / 65);
+    const place = ({ alt, az }) => {
+      const dAz = ((az - VIEW_AZ + 540) % 360) - 180;
+      return { x: W / 2 + dAz * scale, y: horizon - alt * scale, alt };
+    };
+    const t = Date.now();
+    // 星
+    starsSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const frag = document.createDocumentFragment();
+    for (const [ra, dec, mag] of window.YB_STARS || []) {
+      const p = place(altAz(ra, dec, t));
+      if (p.alt < 0 || p.x < -4 || p.x > W + 4 || p.y < -4) continue;
+      const c = document.createElementNS(SVGNS, "circle");
+      c.setAttribute("cx", p.x.toFixed(1));
+      c.setAttribute("cy", p.y.toFixed(1));
+      c.setAttribute("r", Math.max(0.7, 2.9 - 0.5 * mag).toFixed(2));
+      if (mag < 1.8) { // 明るい星は、ときどき瞬く
+        c.setAttribute("class", "tw");
+        c.style.animationDuration = `${(4 + ((ra * 7) % 5)).toFixed(1)}s`;
+        c.style.animationDelay = `-${((dec * 13) % 9 + 9) % 9}s`;
+      }
+      frag.append(c);
+    }
+    starsSvg.replaceChildren(frag);
+    // 月：見ている範囲の空に出ているときだけ
+    const { ra, dec } = moonRaDec(t);
+    const m = place(altAz(ra, dec, t));
+    const size = moonSvg.getBoundingClientRect().width || 60;
+    const inView = m.alt > 0 && m.x > -size / 2 && m.x < W + size / 2 && m.y > -size / 2;
+    moonSvg.style.setProperty("visibility", inView ? "visible" : "hidden", "important");
+    if (inView) {
+      moonSvg.style.setProperty("left", `${m.x - size / 2}px`, "important");
+      moonSvg.style.setProperty("top", `${m.y - size / 2}px`, "important");
+      moonSvg.style.setProperty("right", "auto", "important");
+    }
+  }
+  addEventListener("resize", () => drawSky());
 
   async function load() {
     try {
