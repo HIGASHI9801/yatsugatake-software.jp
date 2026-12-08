@@ -447,7 +447,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .contact .yb-mini,.site-footer .yb-mini{filter:drop-shadow(0 0 1.5px rgba(251,252,254,.85)) drop-shadow(0 0 6px rgba(243,213,138,.35))}
 @media (max-width:640px){
   .site-footer .foot-bird{top:-62px!important;left:12px!important;right:auto!important;width:54px!important}
-  .site-footer .foot-bird:not(.sleep){top:-66px!important}
+  .site-footer .foot-bird:not(.sleep){top:-60px!important}
   .contact .wrap{padding-bottom:24px}
 }
 
@@ -468,9 +468,8 @@ html[data-phase=dawn],html[data-phase=dusk],html[data-phase=night]{--c-ink:#fff;
 html[data-phase=day][data-weather=rain],html[data-phase=day][data-weather=snow]{--c-sub:#2f3a4a}
 
 /* ヘッダー：上は藍、下の1/3で空のいちばん上の色へ */
-/* ヘッダーは低いので、ヘッダーの中だけでつなぐと影の帯に見える。ヘッダーの下端から空の上のほうへ、なめらかに長く（約160px）つなぐ */
+/* ヘッダーはいつも藍。空とはグラデーションでつながず、そのまま切り替える */
 .site-header.on-sky{background:var(--brand);border-bottom:0;position:relative;z-index:3;box-shadow:0 1px 0 var(--brand)}
-.hero::before{content:"";position:absolute;left:0;right:0;top:-1px;height:170px;pointer-events:none;background:linear-gradient(var(--brand) 0,color-mix(in srgb,var(--brand) 78%,transparent) 22%,color-mix(in srgb,var(--brand) 45%,transparent) 48%,color-mix(in srgb,var(--brand) 16%,transparent) 76%,transparent 100%)}
 .site-header.on-sky .brand,.site-header.on-sky .nav a{color:#fff}
 .site-header.on-sky .brand svg{stroke:#fff}
 .site-header.on-sky .nav a:hover{color:#f3d58a}
@@ -493,9 +492,10 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 /* 会社概要との境の稜線は、お問い合わせの空のいちばん上の色 */
 .company:after{background:var(--c-top)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 L0 30 L200 22 L330 34 L520 10 L590 20 L680 4 L760 16 L860 8 L1000 30 L1200 22 L1200 60 Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 L0 30 L200 22 L330 34 L520 10 L590 20 L680 4 L760 16 L860 8 L1000 30 L1200 22 L1200 60 Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
 
-/* フッター：お問い合わせの下の稜線（空に連動した色）から、フッターの上部で藍へ */
-.site-footer{background:linear-gradient(var(--c-ridge) 0,color-mix(in srgb,var(--c-ridge) 50%,var(--brand)) 60px,var(--brand) 140px)!important}
-.site-footer:before{background:var(--c-ridge)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 36' preserveAspectRatio='none'%3E%3Cpath d='M0 36 L0 30 L200 22 L330 28 L520 8 L590 18 L680 2 L760 14 L860 6 L1000 26 L1200 20 L1200 36 Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 36' preserveAspectRatio='none'%3E%3Cpath d='M0 36 L0 30 L200 22 L330 28 L520 8 L590 18 L680 2 L760 14 L860 6 L1000 26 L1200 20 L1200 36 Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+/* フッター：いつも藍。上の縁は稜線の形（グラデーションなし） */
+.site-footer{background:var(--brand)!important;display:flow-root}
+.site-footer:before{height:37px!important;margin-bottom:-1px}
+.site-footer:before{background:var(--brand)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 36' preserveAspectRatio='none'%3E%3Cpath d='M0 36 L0 30 L200 22 L330 28 L520 8 L590 18 L680 2 L760 14 L860 6 L1000 26 L1200 20 L1200 36 Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 36' preserveAspectRatio='none'%3E%3Cpath d='M0 36 L0 30 L200 22 L330 28 L520 8 L590 18 L680 2 L760 14 L860 6 L1000 26 L1200 20 L1200 36 Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
 .site-footer .name{color:#fff}.site-footer a,.site-footer{color:#dbe4f0}
 
 /* フッターのやつぼし：起きているときは稜線の上に立って、ときどきまばたき */
