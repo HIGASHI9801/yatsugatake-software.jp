@@ -534,3 +534,8 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 .yb-mark{position:absolute;pointer-events:none}
 .m-star{right:30px;top:34px;width:120px}
 @media (max-width:640px){.m-star{width:84px;right:20px;top:24px}}
+
+/* 主だった星（大きい星）は、ときどき瞬く：ふだんは静かで、ときどき一瞬明るく大きくなる */
+.sky-stars .tw{transform-box:fill-box;transform-origin:50% 50%;animation:star-tw 6s ease-in-out infinite}
+@keyframes star-tw{0%,78%,100%{opacity:.75;transform:scale(1)}84%{opacity:1;transform:scale(1.9)}88%{opacity:.55;transform:scale(.8)}93%{opacity:1;transform:scale(1.4)}}
+@media (prefers-reduced-motion:reduce){.sky-stars .tw{animation:none}}
