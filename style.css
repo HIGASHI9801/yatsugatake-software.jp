@@ -543,3 +543,10 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 /* 北斗七星（やつぼしの胸の星）と北極星は黄金色。北斗七星はひしゃくの形を細い線で */
 .sky-stars .key-star{fill:#f3d58a}
 .sky-stars .dipper-line{stroke:#E2A62E;stroke-width:.8;opacity:.45}
+
+/* 雨の日のやつぼし：蕗の葉の下で、少しうつむいて憂鬱そう（まぶたが下がり、目線が下） */
+.hb-gloom{display:none}
+.hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-eye{display:none}
+.hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-gloom{display:inline}
+.hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-head{animation:none;transform:rotate(9deg) translateY(2px)}
+.hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-body{animation-duration:7s}
