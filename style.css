@@ -569,4 +569,4 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 
 /* 葉っぱは少し傾けて持っているので、そのぶん横に戻して、雨垂れが画面の真下に落ちるようにする */
 .drips .drip{animation-name:drip-leaf}
-@keyframes drip-leaf{0%{opacity:0;transform:translate(0,0) scale(.2)}35%{opacity:1;transform:translate(0,0) scale(1)}45%{opacity:1;transform:translate(-.3px,2px) scale(.9,1.15)}85%{opacity:.9;transform:translate(-8.7px,62px) scale(.8,1.2)}100%{opacity:0;transform:translate(-9.8px,70px) scale(.6)}}
+@keyframes drip-leaf{0%{opacity:0;transform:translate(0,0) rotate(8deg) scale(.2)}35%{opacity:1;transform:translate(0,0) rotate(8deg) scale(1)}45%{opacity:1;transform:translate(-.3px,2px) rotate(8deg) scale(.9,1.15)}85%{opacity:.9;transform:translate(-8.7px,62px) rotate(8deg) scale(.8,1.2)}100%{opacity:0;transform:translate(-9.8px,70px) rotate(8deg) scale(.6)}}
