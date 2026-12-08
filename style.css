@@ -208,7 +208,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .hero-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .sky-sun,.sky-moon,.sky-stars,.sky-rain,.sky-snow{display:none;position:absolute}
 .sky-stars,.sky-rain,.sky-snow{inset:0;width:100%;height:100%}
-.sky-stars{height:62%;fill:#fbfcfe;opacity:.85;animation:sky-twinkle 5s ease-in-out infinite}
+.sky-stars{height:100%;fill:#fbfcfe;opacity:.85;animation:sky-twinkle 5s ease-in-out infinite}
 .sky-cloud{position:absolute;width:180px;fill:#fff;opacity:.85;left:0;animation:sky-drift 120s linear infinite}
 .sky-cloud.c1{top:80px;animation-delay:-70s}
 .sky-cloud.c2{top:170px;width:130px;opacity:.7;animation-duration:150s;animation-delay:-20s}
@@ -534,3 +534,8 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 .yb-mark{position:absolute;pointer-events:none}
 .m-star{right:30px;top:34px;width:120px}
 @media (max-width:640px){.m-star{width:84px;right:20px;top:24px}}
+
+/* 主だった星（大きい星）は、ときどき瞬く：ふだんは静かで、ときどき一瞬明るく大きくなる */
+.sky-stars .tw{transform-box:fill-box;transform-origin:50% 50%;animation:star-tw 6s ease-in-out infinite}
+@keyframes star-tw{0%,78%,100%{opacity:.75;transform:scale(1)}84%{opacity:1;transform:scale(1.9)}88%{opacity:.55;transform:scale(.8)}93%{opacity:1;transform:scale(1.4)}}
+@media (prefers-reduced-motion:reduce){.sky-stars .tw{animation:none}}
