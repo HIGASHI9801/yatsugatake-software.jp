@@ -566,3 +566,8 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 .er2{animation-duration:3.3s;animation-delay:-1.4s}.er3{animation-duration:2.7s;animation-delay:-2.1s}.er4{animation-duration:3.6s;animation-delay:-.5s}
 .hero[data-heavy="1"][data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-body{transform:translateY(27px) scale(1.06,.9)}
 .hero[data-heavy="1"][data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-shadow{display:none}
+
+/* 本降りの夜：巣の上に、蕗の葉を2枚立てかけたテント（手に持つ葉はしまう） */
+.hb-tent{display:none}
+.hero[data-heavy="1"][data-weather=rain][data-mood=sleeping] .hero-bird .hb-tent{display:inline}
+.hero[data-heavy="1"][data-weather=rain][data-mood=sleeping] .hero-bird .hb-leaf{display:none!important}
