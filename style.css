@@ -549,7 +549,7 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 .hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-head{animation:none;transform:rotate(9deg) translateY(2px)}
 /* 立たずに、その場にうずくまる（足をしまって、体を少しつぶす） */
 .hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-legs{display:none}
-.hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-body{animation:none;transform:translateY(11px) scale(1.06,.9)}
+.hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-body{animation:none;transform:translateY(16px) scale(1.06,.9)}
 .hero[data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-shadow{animation:none;transform:scale(1.15)}
 
 /* 雨の日の蕗の葉から、雨垂れがぽたぽた落ちる（葉の先と縁の4か所、それぞれの間合いで） */
@@ -557,3 +557,11 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 .dr2{animation-duration:3.1s;animation-delay:-1.2s}.dr3{animation-duration:3.7s;animation-delay:-2.3s}.dr4{animation-duration:2.9s;animation-delay:-.6s}
 @keyframes drip{0%{opacity:0;transform:translateY(0) scale(.2)}35%{opacity:1;transform:translateY(0) scale(1)}45%{opacity:1;transform:translateY(2px) scale(.9,1.15)}85%{opacity:.9;transform:translateY(62px) scale(.8,1.2)}100%{opacity:0;transform:translateY(70px) scale(.6)}}
 @media (prefers-reduced-motion:reduce){.drip{display:none}}
+
+/* 本降り（1時間に3mm以上）は、蕗の葉ではなくバス停の待合小屋で雨宿り。小屋の軒からも雨垂れ */
+.hero-shelter{display:none;position:absolute;left:246px;bottom:26px;width:190px;overflow:visible}
+.hero[data-heavy="1"][data-weather=rain]:not([data-mood=moving]) .hero-shelter{display:block}
+.hero[data-heavy="1"][data-weather=rain] .hero-bird .hb-leaf{display:none!important}
+.er2{animation-duration:3.3s;animation-delay:-1.4s}.er3{animation-duration:2.7s;animation-delay:-2.1s}.er4{animation-duration:3.6s;animation-delay:-.5s}
+.hero[data-heavy="1"][data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-body{transform:translateY(27px) scale(1.06,.9)}
+.hero[data-heavy="1"][data-weather=rain] .hero-bird .hb-shadow{display:none}
