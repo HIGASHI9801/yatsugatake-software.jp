@@ -135,6 +135,11 @@ h1,h2,h3,p,dl,dd{margin:0}
 /* support */
 .support-mail{align-self:flex-start;background:var(--accent);color:#fff;margin-top:8px}
 .support-mail:hover{background:#1f3654;color:#fff}
+.policy-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.policy-table{width:100%;min-width:640px;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:14px;line-height:1.7}
+.policy-table th,.policy-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.policy-table th{background:#f7f9fb;font-weight:700;white-space:nowrap}
+.policy-table tr:last-child td{border-bottom:0}
 .support-list{margin:0;padding-left:1.4em}
 .faq{display:flex;flex-direction:column;gap:6px}
 .faq dt{font-weight:700;color:var(--ink);margin-top:14px}
