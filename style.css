@@ -539,3 +539,7 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 .sky-stars .tw{transform-box:fill-box;transform-origin:50% 50%;animation:star-tw 6s ease-in-out infinite}
 @keyframes star-tw{0%,78%,100%{opacity:.75;transform:scale(1)}84%{opacity:1;transform:scale(1.9)}88%{opacity:.55;transform:scale(.8)}93%{opacity:1;transform:scale(1.4)}}
 @media (prefers-reduced-motion:reduce){.sky-stars .tw{animation:none}}
+
+/* 北斗七星（やつぼしの胸の星）と北極星は黄金色。北斗七星はひしゃくの形を細い線で */
+.sky-stars .key-star{fill:#f3d58a}
+.sky-stars .dipper-line{stroke:#E2A62E;stroke-width:.8;opacity:.45}
