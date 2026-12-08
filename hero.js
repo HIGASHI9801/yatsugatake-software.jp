@@ -95,6 +95,13 @@
   const starsSvg = hero.querySelector(".sky-stars");
   const moonSvg = hero.querySelector(".sky-moon");
   const SVGNS = "http://www.w3.org/2000/svg";
+  // 北斗七星と輔星（アルコル）、北極星の位置（赤経・赤緯、度）
+  const KEY_STARS = {
+    dubhe: [165.93, 61.75], merak: [165.46, 56.38], phecda: [178.46, 53.69], megrez: [183.86, 57.03],
+    alioth: [193.51, 55.96], mizar: [200.98, 54.93], alcor: [201.31, 54.99], alkaid: [206.89, 49.31],
+    polaris: [37.95, 89.26],
+  };
+  const DIPPER_LINES = [["alkaid", "mizar"], ["mizar", "alioth"], ["alioth", "megrez"], ["megrez", "dubhe"], ["dubhe", "merak"], ["merak", "phecda"], ["phecda", "megrez"]];
   const daysJ2000 = (t) => (t - Date.UTC(2000, 0, 1, 12)) / 86400000;
   function altAz(raDeg, decDeg, t) {
     const lst = (280.46061837 + 360.98564736629 * daysJ2000(t) + OBS.lon) % 360; // 地方恒星時
@@ -125,15 +132,29 @@
     // 星
     starsSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const frag = document.createDocumentFragment();
+    // 北斗七星（やつぼしの胸の星）と北極星は、黄金色でひと回り大きく。北斗七星はひしゃくの形を細い線で結ぶ（地平線より上の区間だけ）
+    const pos = {};
+    for (const [k, [ra, dec]] of Object.entries(KEY_STARS)) pos[k] = place(altAz(ra, dec, t));
+    for (const [a, b] of DIPPER_LINES) {
+      const p = pos[a], q = pos[b];
+      if (p.alt < 0 || q.alt < 0) continue;
+      const l = document.createElementNS(SVGNS, "line");
+      l.setAttribute("x1", p.x.toFixed(1)); l.setAttribute("y1", p.y.toFixed(1));
+      l.setAttribute("x2", q.x.toFixed(1)); l.setAttribute("y2", q.y.toFixed(1));
+      l.setAttribute("class", "dipper-line");
+      frag.append(l);
+    }
     for (const [ra, dec, mag] of window.YB_STARS || []) {
       const p = place(altAz(ra, dec, t));
       if (p.alt < 0 || p.x < -4 || p.x > W + 4 || p.y < -4) continue;
+      const key = Object.values(KEY_STARS).some(([r, d]) => Math.abs(r - ra) < 0.3 && Math.abs(d - dec) < 0.3);
       const c = document.createElementNS(SVGNS, "circle");
       c.setAttribute("cx", p.x.toFixed(1));
       c.setAttribute("cy", p.y.toFixed(1));
-      c.setAttribute("r", Math.max(0.7, 2.9 - 0.5 * mag).toFixed(2));
+      c.setAttribute("r", (Math.max(0.7, 2.9 - 0.5 * mag) * (key ? 1.35 : 1)).toFixed(2));
+      if (key) c.classList.add("key-star");
       if (mag < 1.8) { // 明るい星は、ときどき瞬く
-        c.setAttribute("class", "tw");
+        c.classList.add("tw");
         c.style.animationDuration = `${(4 + ((ra * 7) % 5)).toFixed(1)}s`;
         c.style.animationDelay = `-${((dec * 13) % 9 + 9) % 9}s`;
       }
