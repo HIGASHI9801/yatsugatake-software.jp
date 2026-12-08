@@ -41,6 +41,7 @@
     root.dataset.phase = hero.dataset.phase;
     hero.dataset.weather = WEATHERS.includes(sky?.weather) ? sky.weather : "partly";
     root.dataset.weather = hero.dataset.weather;
+    hero.dataset.heavy = sky?.heavy ? "1" : "0"; // 本降りなら雨宿り
     // 月の形（満ち欠け）。空のどこに出るかは drawSky が本物の位置で決める
     moon.setAttribute("d", moonPath(sky?.moon ?? 0.5));
     drawSky();
