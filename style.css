@@ -560,8 +560,9 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 
 /* 本降り（1時間に3mm以上）は、蕗の葉ではなくバス停の待合小屋で雨宿り。小屋の軒からも雨垂れ */
 .hero-shelter{display:none;position:absolute;left:246px;bottom:26px;width:190px;overflow:visible}
-.hero[data-heavy="1"][data-weather=rain]:not([data-mood=moving]) .hero-shelter{display:block}
-.hero[data-heavy="1"][data-weather=rain] .hero-bird .hb-leaf{display:none!important}
+/* 寝ている時間は巣に戻っているので、小屋には入らない（蕗の葉と巣は、小雨の夜と同じ） */
+.hero[data-heavy="1"][data-weather=rain]:not([data-mood=moving]):not([data-mood=sleeping]) .hero-shelter{display:block}
+.hero[data-heavy="1"][data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-leaf{display:none!important}
 .er2{animation-duration:3.3s;animation-delay:-1.4s}.er3{animation-duration:2.7s;animation-delay:-2.1s}.er4{animation-duration:3.6s;animation-delay:-.5s}
 .hero[data-heavy="1"][data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-body{transform:translateY(27px) scale(1.06,.9)}
-.hero[data-heavy="1"][data-weather=rain] .hero-bird .hb-shadow{display:none}
+.hero[data-heavy="1"][data-weather=rain]:not([data-mood=sleeping]) .hero-bird .hb-shadow{display:none}
