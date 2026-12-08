@@ -446,8 +446,8 @@ h1,h2,h3,p,dl,dd{margin:0}
 /* 夜空の上のやつぼしは、ふちを少し明るく */
 .contact .yb-mini,.site-footer .yb-mini{filter:drop-shadow(0 0 1.5px rgba(251,252,254,.85)) drop-shadow(0 0 6px rgba(243,213,138,.35))}
 @media (max-width:640px){
-  .site-footer .foot-bird{top:-82px!important;left:12px!important;right:auto!important;width:54px!important}
-  .site-footer .foot-bird:not(.sleep){top:-80px!important}
+  .site-footer .foot-bird{top:-66px!important;left:12px!important;right:auto!important;width:54px!important}
+  .site-footer .foot-bird:not(.sleep){top:-64px!important}
   .contact .wrap{padding-bottom:24px}
 }
 
@@ -495,13 +495,13 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 /* フッター：いつも藍（グラデーションなし） */
 .site-footer{background:var(--brand)!important;display:flow-root}
 /* 稜線はお問い合わせの上（会社概要との境）だけ。フッターの上は、やつぼしのいる左の小さな丘だけ */
-.site-footer:before{height:41px!important;margin-top:-40px!important;margin-bottom:-1px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 L0 16 Q110 -2 250 12 Q370 24 520 40 Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 L0 16 Q110 -2 250 12 Q370 24 520 40 Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat!important}
+.site-footer:before{height:25px!important;margin-top:-24px!important;margin-bottom:-1px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24 L0 12 Q100 1 220 7 Q320 13 400 17 Q480 11 560 15 Q650 20 740 13 Q820 8 900 15 Q980 20 1060 14 Q1130 10 1200 15 L1200 24 Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24 L0 12 Q100 1 220 7 Q320 13 400 17 Q480 11 560 15 Q650 20 740 13 Q820 8 900 15 Q980 20 1060 14 Q1130 10 1200 15 L1200 24 Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat!important}
 .site-footer:before{background:var(--brand)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 36' preserveAspectRatio='none'%3E%3Cpath d='M0 36 L0 30 L200 22 L330 28 L520 8 L590 18 L680 2 L760 14 L860 6 L1000 26 L1200 20 L1200 36 Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 36' preserveAspectRatio='none'%3E%3Cpath d='M0 36 L0 30 L200 22 L330 28 L520 8 L590 18 L680 2 L760 14 L860 6 L1000 26 L1200 20 L1200 36 Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
 .site-footer .name{color:#fff}.site-footer a,.site-footer{color:#dbe4f0}
 
 /* フッターのやつぼし：起きているときは稜線の上に立って、ときどきまばたき */
 .foot-bird:not(.sleep) .hb-eye{transform-box:fill-box;transform-origin:50% 50%;animation:hb-blink 4.1s linear infinite}
-@media (min-width:641px){.foot-bird:not(.sleep){top:-94px!important}.foot-bird.sleep{top:-91px!important}}
+@media (min-width:641px){.foot-bird:not(.sleep){top:-78px!important}.foot-bird.sleep{top:-75px!important}}
 
 /* 寝ているやつぼしの鼻ちょうちん（hero.js がごくたまに付ける）：ぷくぷく → たまに破裂 → 少し目を開けて、また寝る */
 .hb-bubble,.hb-pop,.hb-drowsy,.hb-startled,.hb-surprise{display:none}
