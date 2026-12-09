@@ -189,29 +189,42 @@
   const rail = hero.querySelector(".hg-rail");
   const track = hero.querySelector(".rail-track");
   const hgArt = hero.querySelector(".hg-art");
-  const tmpl = { l: hero.querySelector(".hg-rail .train.local"), e: hero.querySelector(".hg-rail .train.ltd") };
-  const pool = { l: [tmpl.l].filter(Boolean), e: [tmpl.e].filter(Boolean) };
-  let railPath = "", railLen = 0;
+  const tmpl = {
+    l: hero.querySelector(".hg-rail .train.local"),
+    m: hero.querySelector(".hg-rail .train.emu"),
+    e: hero.querySelector(".hg-rail .train.ltd"),
+  };
+  const pool = { l: [tmpl.l], m: [tmpl.m], e: [tmpl.e] };
+  // 線路は2本。手前（near）は左から右へ（R）、奥（far）は右から左へ（L）の列車が走る
+  // 中央本線は複線なので2本とも最後まで並ぶ。小海線は単線で、駅の前だけすれ違い用に2本になり、丘の下で1本に戻る
+  const paths = { near: "", far: "" };
   const STOP = 325; // 線の始まりから駅舎の前（列車が停まるところ）まで
+  let railLen = { near: 0, far: 0 };
   function layTrack() {
     if (!rail || !track || !hgArt) return;
     const k = hgArt.getBoundingClientRect().width / 560 || 1;
     const W = hero.clientWidth / k, H = hero.clientHeight / k;
     const ys = H - 64; // 駅舎の前
     const yb = H - 26; // 画面の下（下のすそに少し隠れるぶん上げる）
+    const g = 11; // 2本の線路の間
     const r = (n) => Math.round(n * 10) / 10;
-    const d = `M${r(W + 220)} ${r(ys)} L${r(W - 110)} ${r(ys)} C${r(W - 200)} ${r(ys)} ${r(W - 210)} ${r(yb)} ${r(W - 310)} ${r(yb)} L-260 ${r(yb)}`;
+    const chuo = hero.dataset.line === "chuo";
+    paths.near = `M${r(W + 220)} ${r(ys)} L${r(W - 110)} ${r(ys)} C${r(W - 200)} ${r(ys)} ${r(W - 210)} ${r(yb)} ${r(W - 310)} ${r(yb)} L-260 ${r(yb)}`;
+    paths.far = chuo
+      ? `M${r(W + 220)} ${r(ys - g)} L${r(W - 110)} ${r(ys - g)} C${r(W - 200)} ${r(ys - g)} ${r(W - 210)} ${r(yb - g)} ${r(W - 310)} ${r(yb - g)} L-260 ${r(yb - g)}`
+      : `M${r(W + 220)} ${r(ys - g)} L${r(W - 110)} ${r(ys - g)} C${r(W - 200)} ${r(ys - g)} ${r(W - 210)} ${r(yb - g)} ${r(W - 310)} ${r(yb - g)} L${r(W - 420)} ${r(yb - g)} C${r(W - 460)} ${r(yb - g)} ${r(W - 470)} ${r(yb)} ${r(W - 520)} ${r(yb)} L-260 ${r(yb)}`;
     rail.style.width = `${r(W)}px`;
     rail.style.height = `${r(H)}px`;
     track.setAttribute("viewBox", `0 0 ${r(W)} ${r(H)}`);
-    track.innerHTML =
+    const lay = (d) =>
       `<path d="${d}" fill="none" stroke="#c4bdb1" stroke-width="13" stroke-linejoin="round"/>` +
       `<path d="${d}" fill="none" stroke="#8a7a68" stroke-width="10" stroke-dasharray="3 5"/>` +
       `<path d="${d}" fill="none" stroke="#6f747b" stroke-width="1.6" transform="translate(0 -2.4)"/>` +
       `<path d="${d}" fill="none" stroke="#6f747b" stroke-width="1.6" transform="translate(0 2.4)"/>`;
-    railPath = d;
-    railLen = track.querySelector("path").getTotalLength();
-    for (const el of [...pool.l, ...pool.e]) el.style.offsetPath = `path("${d}")`;
+    track.innerHTML = lay(paths.far) + lay(paths.near);
+    const ps = track.querySelectorAll("path");
+    railLen = { far: ps[0].getTotalLength(), near: ps[4].getTotalLength() };
+    for (const el of Object.values(pool).flat()) el.dataset.p = ""; // 線が変わったので付け直す
   }
   layTrack();
   addEventListener("resize", layTrack);
@@ -219,19 +232,21 @@
   // ---- 時刻表どおりの列車（trains.js） ----
   // 普通は駅舎の前で停まって発車する。特急の通過はそのまま走り抜ける
   const TT = window.YB_TRAINS;
+  const CAN_RUN = !!(window.CSS && CSS.supports && CSS.supports("offset-path", 'path("M0 0 L1 1")'));
+  const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches; // 動きを減らす設定：停車中の列車だけ見せる
   let ttRuns = [];
   let ttTerminal = false;
   function setTimetable(name) {
     const str = TT?.stations?.[name] || "";
     ttTerminal = (TT?.terminals || []).includes(name);
     ttRuns = str.split(" ").filter(Boolean).map((tok) => {
-      const m = tok.match(/^([LR])([le])([awh])(p?)([\d.]*)(-?)([\d.]*)$/);
+      const m = tok.match(/^([LR])([lme])([awh])(p?)([\d.]*)(-?)([\d.]*)$/);
       if (!m) return null;
       const num = (v) => (v === "" ? null : Number(v) * 60);
       return { dir: m[1], kind: m[2], days: m[3], pass: m[4] === "p", a: num(m[5]), d: num(m[7]) };
     }).filter(Boolean);
   }
-  // いまの時刻（日本時間、0時からの秒）。?clock=HH:MM で時計をずらして確かめられる
+  // いまの時刻（日本時間）。?clock=HH:MM で時計をずらして確かめられる
   const clockQ = new URLSearchParams(location.search).get("clock");
   let clockShift = 0;
   function jstNow() { return new Date(Date.now() + 9 * 3600000 + clockShift); }
@@ -245,56 +260,69 @@
   }
   const V = 70, TB = 4, VP = 170; // 普通の速さ（px/秒）、加速・減速の秒数、特急の通過の速さ
   const run = (tau) => (tau <= TB ? (V * tau * tau) / (2 * TB) : (V * TB) / 2 + V * (tau - TB));
-  // 1本の列車が、いま線のどこにいるか（見えないなら null）
+  // 1本の列車が、いま線のどこにいるか（見えないなら null）。stop は駅に停まっているか
   function where(t, now) {
     const sgn = t.dir === "L" ? 1 : -1; // L は線の始まり（右）から終わり（左）へ
     if (t.pass) return { at: STOP + sgn * VP * (now - t.a), op: 1 };
     const origin = t.a == null && ttTerminal, terminus = t.d == null;
     if (origin) { // 始発：発車の2分前から駅に停まっている
       if (now < t.d - 120) return null;
-      if (now <= t.d) return { at: STOP, op: Math.min(1, (now - (t.d - 120)) / 3) };
+      if (now <= t.d) return { at: STOP, op: Math.min(1, (now - (t.d - 120)) / 3), stop: true };
       return { at: STOP + sgn * run(now - t.d), op: 1 };
     }
     if (terminus) { // 終点：着いて2分したら引き上げる
       if (now < t.a) return { at: STOP - sgn * run(t.a - now), op: 1 };
-      if (now <= t.a + 120) return { at: STOP, op: Math.min(1, (t.a + 120 - now) / 3) };
+      if (now <= t.a + 120) return { at: STOP, op: Math.min(1, (t.a + 120 - now) / 3), stop: true };
       return null;
     }
     const ta = t.a != null ? t.a : t.d - 30, td = t.d;
     if (now < ta) return { at: STOP - sgn * run(ta - now), op: 1 };
-    if (now <= td) return { at: STOP, op: 1 };
+    if (now <= td) return { at: STOP, op: 1, stop: true };
     return { at: STOP + sgn * run(now - td), op: 1 };
   }
+  // 画面に見えていないときと、列車が近くにいないときは、ゆっくり見回るだけにする
+  let heroSeen = true;
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { heroSeen = es[0].isIntersecting; }).observe(hero);
   function tickTrains() {
-    requestAnimationFrame(tickTrains);
-    const used = { l: 0, e: 0 };
-    if (hero.dataset.scene === "station" && ttRuns.length && railLen) {
-      const n = jstNow();
+    const used = { l: 0, m: 0, e: 0 };
+    let near = false; // 1分以内に列車が出てくるか、いま見えている
+    const n = jstNow();
+    const live = CAN_RUN && heroSeen && !document.hidden && hero.dataset.scene === "station" && ttRuns.length &&
+      railLen.near && n.toISOString().slice(0, 10) <= (TT?.validUntil || "0000");
+    if (live) {
       const now = n.getUTCHours() * 3600 + n.getUTCMinutes() * 60 + n.getUTCSeconds() + n.getUTCMilliseconds() / 1000;
       const hol = holidayToday(n);
       for (const t of ttRuns) {
         if ((t.days === "w" && hol) || (t.days === "h" && !hol)) continue;
         const ref = t.pass ? t.a : (t.d ?? t.a);
         if (Math.abs(now - ref) > 900) continue; // 前後15分の列車だけ
+        const side = t.dir === "L" ? "far" : "near";
         const p = where(t, now);
-        if (!p || p.at < -40 || p.at > railLen + 40) continue;
+        if (!p || p.at < -40 || p.at > railLen[side] + 40) {
+          if (Math.abs(now - ref) < 120) near = true;
+          continue;
+        }
+        if (STILL && !p.stop) continue;
+        near = true;
         let el = pool[t.kind][used[t.kind]];
         if (!el) {
           el = tmpl[t.kind].cloneNode(true);
-          el.style.offsetPath = `path("${railPath}")`;
           tmpl[t.kind].after(el);
           pool[t.kind].push(el);
         }
         used[t.kind]++;
+        if (el.dataset.p !== side) { el.style.offsetPath = `path("${paths[side]}")`; el.dataset.p = side; }
         el.classList.add("run");
         el.style.offsetDistance = `${p.at.toFixed(1)}px`;
         el.style.transform = t.dir === "R" ? "scaleX(-1)" : "";
         el.style.opacity = String(p.op);
       }
     }
-    for (const k of ["l", "e"]) pool[k].slice(used[k]).forEach((el) => el.classList.remove("run"));
+    for (const k of ["l", "m", "e"]) pool[k].slice(used[k]).forEach((el) => el.classList.remove("run"));
+    if (live && near && !STILL) requestAnimationFrame(tickTrains);
+    else setTimeout(tickTrains, 2000);
   }
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(tickTrains);
+  if (tmpl.l && tmpl.m && tmpl.e) tickTrains();
 
   async function load() {
     try {
@@ -305,6 +333,9 @@
       // フッターのやつぼしも、寝ている時間だけ巣で寝る（ほかの時間は起きている）
       footBird?.classList.toggle("sleep", s.mood === "sleeping");
       footBird?.classList.toggle("nest", s.mood === "sleeping");
+      // 寝ている間は、列車は巣の奥を通る（起きているときはやつぼしの手前）
+      const birdEl = hero.querySelector(".hero-bird");
+      if (rail && birdEl) (s.mood === "sleeping" ? birdEl.parentNode.insertBefore(rail, hero.querySelector(".hero-jizo") || birdEl) : birdEl.after(rail));
       text.textContent = s.text;
       setSky(s.sky);
       setScene(s);
