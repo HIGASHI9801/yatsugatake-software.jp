@@ -396,6 +396,11 @@ h1,h2,h3,p,dl,dd{margin:0}
 .hero[data-phase=night] .train .w{fill:#ffe08a;stroke:#6a5a3a}.hero[data-phase=night] .train .hl{fill:#fffbe6}
 .hero[data-phase=night] .train .wg{display:inline;fill:#ffd36a;opacity:.75}
 .hero[data-phase=dusk] .train .w,.hero[data-phase=dawn] .train .w{fill:#f3d488}
+/* 中央本線の普通（電車）：ステンレスの車体に緑の帯 */
+.train.emu .m-body{fill:#cfd4d9;stroke:#8f979f;stroke-width:.6}.train.emu .m-roof{fill:#9aa1a8}.train.emu .m-s1{fill:#2f8f5b}.train.emu .m-s2{fill:#a9d18e}
+.train.emu .m-door{fill:#bcc2c8;stroke:#8f979f;stroke-width:.4}.train.emu .w{fill:#4d6275;stroke:none}
+.hero[data-phase=night] .train.emu .m-body{fill:#4f555c;stroke:#353a40}.hero[data-phase=night] .train.emu .m-roof{fill:#33383e}.hero[data-phase=night] .train.emu .m-door{fill:#454b52}
+.hero[data-phase=night] .train.emu .w{fill:#ffe9a8}
 /* 特急（あずさふう）：白い車体に紫の帯、黒い窓の帯 */
 .train.ltd .a-body{fill:#eef1f3;stroke:#9aa3ad;stroke-width:.6}.train.ltd .a-roof{fill:#b7bec6}.train.ltd .a-belt{fill:#6b3f93}
 .train.ltd .a-ws{fill:#1f262e}.train.ltd .w{fill:#2b3440;stroke:none}.train.ltd .wgb{display:none}.train.ltd .hl{fill:#fff6cf}
