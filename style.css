@@ -374,7 +374,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 /* 駅：ときどき2両の列車が通る */
 .hero-rail{display:none;position:absolute;inset:0;pointer-events:none}
 .hero[data-scene=station] .hero-rail{display:block}
-/* 駅舎は奥、線路と列車は丘の手前（やつぼしよりは奥）。線路の形は hero.js が画面の幅に合わせて引く */
+/* 駅舎は奥、線路と列車は丘とやつぼしの手前。線路の形は hero.js が画面の幅に合わせて引く */
 .rail-back{position:absolute;right:0;bottom:0;width:560px;height:260px;overflow:visible}
 .hg-rail{display:none;position:absolute;right:0;bottom:0;pointer-events:none}
 .hero[data-scene=station] .hg-rail{display:block}
@@ -385,7 +385,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 @keyframes train{0%{offset-distance:0%}45%,100%{offset-distance:100%}}
 .hero[data-phase=dusk] .rail-back,.hero[data-phase=dawn] .rail-back{filter:brightness(.82) saturate(.85)}
 .hero[data-weather=rain] .rail-back{filter:saturate(.75) brightness(.92)}
-.hero[data-phase=night] .hg-rail .win{fill:#ffd978}
+.hero[data-phase=night] .hg-rail .car rect[fill="#5d7184"]{fill:#ffd978}
 /* 木：カラマツと白樺。季節で色が変わる。4月は桜 */
 .t-larch-leaf{fill:#5f8f4a}.t-birch-leaf{fill:#79a85a}
 .t-bare,.t-sakura,.sc-sunflowers{display:none}
