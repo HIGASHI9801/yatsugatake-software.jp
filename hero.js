@@ -74,6 +74,10 @@
   function setScene(s) {
     const scene = SCENES.includes(s?.scene) ? s.scene : "";
     hero.dataset.scene = scene;
+    // 駅：中央本線の駅は駅舎を立派に。列車はその駅の時刻表どおりに走る
+    const stName = scene === "station" ? String(s?.place || "").replace(/駅$/, "") : "";
+    hero.dataset.line = (window.YB_TRAINS?.chuo || []).includes(stName) ? "chuo" : "koumi";
+    setTimetable(stName);
     if (scene === "station") requestAnimationFrame(() => layTrack());
     hero.dataset.nobeyama = s?.nobeyama ? "1" : "0";
     const label = scene ? signName(s.place || "", scene) : "";
@@ -184,10 +188,13 @@
   // 丘（.hg-art）の中の座標で引く。スマホでは .hg-art ごと縮むので、画面の大きさを縮尺で割る
   const rail = hero.querySelector(".hg-rail");
   const track = hero.querySelector(".rail-track");
-  const train = hero.querySelector(".hg-rail .train");
   const hgArt = hero.querySelector(".hg-art");
+  const tmpl = { l: hero.querySelector(".hg-rail .train.local"), e: hero.querySelector(".hg-rail .train.ltd") };
+  const pool = { l: [tmpl.l].filter(Boolean), e: [tmpl.e].filter(Boolean) };
+  let railPath = "", railLen = 0;
+  const STOP = 325; // 線の始まりから駅舎の前（列車が停まるところ）まで
   function layTrack() {
-    if (!rail || !track || !train || !hgArt) return;
+    if (!rail || !track || !hgArt) return;
     const k = hgArt.getBoundingClientRect().width / 560 || 1;
     const W = hero.clientWidth / k, H = hero.clientHeight / k;
     const ys = H - 64; // 駅舎の前
@@ -202,10 +209,92 @@
       `<path d="${d}" fill="none" stroke="#8a7a68" stroke-width="10" stroke-dasharray="3 5"/>` +
       `<path d="${d}" fill="none" stroke="#6f747b" stroke-width="1.6" transform="translate(0 -2.4)"/>` +
       `<path d="${d}" fill="none" stroke="#6f747b" stroke-width="1.6" transform="translate(0 2.4)"/>`;
-    train.style.offsetPath = `path("${d}")`;
+    railPath = d;
+    railLen = track.querySelector("path").getTotalLength();
+    for (const el of [...pool.l, ...pool.e]) el.style.offsetPath = `path("${d}")`;
   }
   layTrack();
   addEventListener("resize", layTrack);
+
+  // ---- 時刻表どおりの列車（trains.js） ----
+  // 普通は駅舎の前で停まって発車する。特急の通過はそのまま走り抜ける
+  const TT = window.YB_TRAINS;
+  let ttRuns = [];
+  let ttTerminal = false;
+  function setTimetable(name) {
+    const str = TT?.stations?.[name] || "";
+    ttTerminal = (TT?.terminals || []).includes(name);
+    ttRuns = str.split(" ").filter(Boolean).map((tok) => {
+      const m = tok.match(/^([LR])([le])([awh])(p?)([\d.]*)(-?)([\d.]*)$/);
+      if (!m) return null;
+      const num = (v) => (v === "" ? null : Number(v) * 60);
+      return { dir: m[1], kind: m[2], days: m[3], pass: m[4] === "p", a: num(m[5]), d: num(m[7]) };
+    }).filter(Boolean);
+  }
+  // いまの時刻（日本時間、0時からの秒）。?clock=HH:MM で時計をずらして確かめられる
+  const clockQ = new URLSearchParams(location.search).get("clock");
+  let clockShift = 0;
+  function jstNow() { return new Date(Date.now() + 9 * 3600000 + clockShift); }
+  if (clockQ && /^\d{1,2}:\d{2}$/.test(clockQ)) {
+    const [h, mi] = clockQ.split(":").map(Number), n = jstNow();
+    clockShift = ((h * 3600 + mi * 60) - (n.getUTCHours() * 3600 + n.getUTCMinutes() * 60 + n.getUTCSeconds())) * 1000;
+  }
+  function holidayToday(n) {
+    const ymd = n.toISOString().slice(0, 10);
+    return n.getUTCDay() === 0 || n.getUTCDay() === 6 || (TT?.holidays || []).includes(ymd);
+  }
+  const V = 70, TB = 4, VP = 170; // 普通の速さ（px/秒）、加速・減速の秒数、特急の通過の速さ
+  const run = (tau) => (tau <= TB ? (V * tau * tau) / (2 * TB) : (V * TB) / 2 + V * (tau - TB));
+  // 1本の列車が、いま線のどこにいるか（見えないなら null）
+  function where(t, now) {
+    const sgn = t.dir === "L" ? 1 : -1; // L は線の始まり（右）から終わり（左）へ
+    if (t.pass) return { at: STOP + sgn * VP * (now - t.a), op: 1 };
+    const origin = t.a == null && ttTerminal, terminus = t.d == null;
+    if (origin) { // 始発：発車の2分前から駅に停まっている
+      if (now < t.d - 120) return null;
+      if (now <= t.d) return { at: STOP, op: Math.min(1, (now - (t.d - 120)) / 3) };
+      return { at: STOP + sgn * run(now - t.d), op: 1 };
+    }
+    if (terminus) { // 終点：着いて2分したら引き上げる
+      if (now < t.a) return { at: STOP - sgn * run(t.a - now), op: 1 };
+      if (now <= t.a + 120) return { at: STOP, op: Math.min(1, (t.a + 120 - now) / 3) };
+      return null;
+    }
+    const ta = t.a != null ? t.a : t.d - 30, td = t.d;
+    if (now < ta) return { at: STOP - sgn * run(ta - now), op: 1 };
+    if (now <= td) return { at: STOP, op: 1 };
+    return { at: STOP + sgn * run(now - td), op: 1 };
+  }
+  function tickTrains() {
+    requestAnimationFrame(tickTrains);
+    const used = { l: 0, e: 0 };
+    if (hero.dataset.scene === "station" && ttRuns.length && railLen) {
+      const n = jstNow();
+      const now = n.getUTCHours() * 3600 + n.getUTCMinutes() * 60 + n.getUTCSeconds() + n.getUTCMilliseconds() / 1000;
+      const hol = holidayToday(n);
+      for (const t of ttRuns) {
+        if ((t.days === "w" && hol) || (t.days === "h" && !hol)) continue;
+        const ref = t.pass ? t.a : (t.d ?? t.a);
+        if (Math.abs(now - ref) > 900) continue; // 前後15分の列車だけ
+        const p = where(t, now);
+        if (!p || p.at < -40 || p.at > railLen + 40) continue;
+        let el = pool[t.kind][used[t.kind]];
+        if (!el) {
+          el = tmpl[t.kind].cloneNode(true);
+          el.style.offsetPath = `path("${railPath}")`;
+          tmpl[t.kind].after(el);
+          pool[t.kind].push(el);
+        }
+        used[t.kind]++;
+        el.classList.add("run");
+        el.style.offsetDistance = `${p.at.toFixed(1)}px`;
+        el.style.transform = t.dir === "R" ? "scaleX(-1)" : "";
+        el.style.opacity = String(p.op);
+      }
+    }
+    for (const k of ["l", "e"]) pool[k].slice(used[k]).forEach((el) => el.classList.remove("run"));
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(tickTrains);
 
   async function load() {
     try {

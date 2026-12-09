@@ -378,14 +378,29 @@ h1,h2,h3,p,dl,dd{margin:0}
 .rail-back{position:absolute;right:0;bottom:0;width:560px;height:260px;overflow:visible}
 .hg-rail{display:none;position:absolute;right:0;bottom:0;pointer-events:none}
 .hero[data-scene=station] .hg-rail{display:block}
-.hero[data-phase=night] .hg-rail{filter:brightness(.42) saturate(.6)}
+.hero[data-phase=night] .rail-track{filter:brightness(.42) saturate(.6)}
 .hero[data-phase=dusk] .hg-rail,.hero[data-phase=dawn] .hg-rail{filter:brightness(.82) saturate(.85)}
 .rail-track{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
-.hg-rail .train{position:absolute;left:0;top:0;width:190px;height:34px;offset-anchor:50% 100%;offset-rotate:auto 180deg;offset-distance:100%;animation:train 32s linear infinite;animation-delay:-6s}
-@keyframes train{0%{offset-distance:0%}45%,100%{offset-distance:100%}}
+.hg-rail .train{position:absolute;left:0;top:0;width:190px;height:34px;offset-anchor:50% 100%;offset-rotate:auto 180deg;display:none}
+.hg-rail .train.ltd{width:284px}
+.hg-rail .train.run{display:block}
+/* 中央本線の駅は駅舎を立派に */
+.st-chuo{display:none}.hero[data-line=chuo] .st-chuo{display:inline}.hero[data-line=chuo] .st-koumi{display:none}
 .hero[data-phase=dusk] .rail-back,.hero[data-phase=dawn] .rail-back{filter:brightness(.82) saturate(.85)}
 .hero[data-weather=rain] .rail-back{filter:saturate(.75) brightness(.92)}
-.hero[data-phase=night] .hg-rail .car rect[fill="#5d7184"]{fill:#ffd978}
+/* 列車の色。夜は車体を暗く、窓と前照灯を灯す（窓のまわりはぼんやり光る） */
+.train .c-top{fill:#f1e4c3}.train .c-bot{fill:#d8573a}.train .c-roof{fill:#8a8f96}.train .c-door{fill:#e0d2ad}
+.train .w{fill:#5d7184;stroke:#f1e4c3;stroke-width:.8}.train .hl{fill:#fff6cf}.train .wg{display:none}
+.hero[data-phase=night] .train .c-top{fill:#4a4a52}.hero[data-phase=night] .train .c-bot{fill:#4e2a26}
+.hero[data-phase=night] .train .c-roof{fill:#2c2f35}.hero[data-phase=night] .train .c-door{fill:#3e3e45}
+.hero[data-phase=night] .train .w{fill:#ffe08a;stroke:#6a5a3a}.hero[data-phase=night] .train .hl{fill:#fffbe6}
+.hero[data-phase=night] .train .wg{display:inline;fill:#ffd36a;opacity:.75}
+.hero[data-phase=dusk] .train .w,.hero[data-phase=dawn] .train .w{fill:#f3d488}
+/* 特急（あずさふう）：白い車体に紫の帯、黒い窓の帯 */
+.train.ltd .a-body{fill:#eef1f3;stroke:#9aa3ad;stroke-width:.6}.train.ltd .a-roof{fill:#b7bec6}.train.ltd .a-belt{fill:#6b3f93}
+.train.ltd .a-ws{fill:#1f262e}.train.ltd .w{fill:#2b3440;stroke:none}.train.ltd .wgb{display:none}.train.ltd .hl{fill:#fff6cf}
+.hero[data-phase=night] .train.ltd .a-body{fill:#5a6068;stroke:#3a3f46}.hero[data-phase=night] .train.ltd .a-roof{fill:#3a3f46}
+.hero[data-phase=night] .train.ltd .w{fill:#ffe08a}.hero[data-phase=night] .train.ltd .wgb{display:inline;fill:#ffd36a;opacity:.7}
 /* 木：カラマツと白樺。季節で色が変わる。4月は桜 */
 .t-larch-leaf{fill:#5f8f4a}.t-birch-leaf{fill:#79a85a}
 .t-bare,.t-sakura,.sc-sunflowers{display:none}
@@ -420,7 +435,6 @@ h1,h2,h3,p,dl,dd{margin:0}
   .hero-dish{left:4%;bottom:14px;width:40px}
   .hero-unkai{height:90px}
   .rail-back{transform:scale(.66);transform-origin:right bottom}
-  .hg-rail .train{width:130px;height:23px}
 }
 
 /* ===== サイト全体：トップの空とテイストを合わせる（黄金色のラベル・丸いカード・稜線の区切り・夜空のお問い合わせ・やつぼし） ===== */
