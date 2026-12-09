@@ -584,3 +584,7 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 .hero:not([data-pile="0"])[data-weather=snow][data-cold="1"]:not([data-mood=moving]) .hero-bird .hb-snow-back-puff{display:inline}
 .hero[data-pile="1"] .hero-bird .hb-snow{transform:scale(.8,.35)}
 .hero[data-pile="2"] .hero-bird .hb-snow{transform:scale(.92,.7)}
+/* ふくらんでいる時は、ときどきぶるっと震える（寝ている時は震えない） */
+.hero[data-cold="1"]:not([data-mood=sleeping]) .hero-bird>.hb{animation:hb-shiver 7.3s linear infinite}
+@keyframes hb-shiver{0%,88%,100%{transform:translateX(0)}89%{transform:translateX(-1.6px)}90%{transform:translateX(1.6px)}91%{transform:translateX(-1.4px)}92%{transform:translateX(1.4px)}93%{transform:translateX(-1.1px)}94%{transform:translateX(1px)}95%{transform:translateX(-.6px)}96%{transform:translateX(.4px)}97%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.hero-bird>.hb{animation:none!important}}
