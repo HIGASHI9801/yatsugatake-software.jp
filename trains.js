@@ -22,7 +22,7 @@ window.YB_TRAINS = {
   ],
   // 着と発の両方が時刻表に載る駅（始発・終点の列車がある）
   terminals: ["小淵沢", "野辺山"],
-  // 中央本線の駅（駅舎を立派にし、線路を2本にする。時刻表がない駅は列車なし）
+  // 中央本線の駅（駅舎を立派にする。時刻表がない駅は列車なし）
   chuo: ["韮崎", "新府", "穴山", "日野春", "長坂", "小淵沢", "信濃境", "富士見", "すずらんの里", "青柳", "茅野"],
   stations: {
     穴山: "Lma-20 Rma-353 Rma-380 Lma-388 Rma-410 Lma-427 Rma-434 Reap446.3 Lma-465 Rma-466 Lma-490 Rma-490 Rma-499 Lma-516 Rma-519 Leap521.3 Reap551 Lma-551 Rma-557 Leap562.8 Lma-598 Reap606.3 Rma-620 Lma-626 Rma-647 Lmh-679 Rma-681 Lmw-683 Reap723.3 Lma-740 Rma-744 Leap759.5 Lma-776 Rma-806 Lma-811 Rma-864 Lma-873 Leap880.5 Reap881.3 Lma-910 Rma-912 Rma-956 Lma-966 Leap1000.5 Reap1008 Lma-1013 Rma-1023 Lma-1030 Rma-1063 Lma-1071 Rma-1089 Lma-1091 Reap1100 Rma-1105 Lma-1111 Leap1122.3 Rma-1133 Rma-1154 Lma-1155 Reap1174.3 Rma-1211 Lma-1216 Leap1246.5 Rma-1271 Lma-1273 Lma-1298 Rma-1304 Lma-1328 Rma-1361 Leap1369.5 Lma-1398 Rma-1414",

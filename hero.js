@@ -195,36 +195,28 @@
     e: hero.querySelector(".hg-rail .train.ltd"),
   };
   const pool = { l: [tmpl.l], m: [tmpl.m], e: [tmpl.e] };
-  // 線路は2本。手前（near）は左から右へ（R）、奥（far）は右から左へ（L）の列車が走る
-  // 中央本線は複線なので2本とも最後まで並ぶ。小海線は単線で、駅の前だけすれ違い用に2本になり、丘の下で1本に戻る
-  const paths = { near: "", far: "" };
+  // 線路は1本（単線）。上りも下りも同じ線を走り、駅ですれ違う
+  let railPath = "", railLen = 0;
   const STOP = 325; // 線の始まりから駅舎の前（列車が停まるところ）まで
-  let railLen = { near: 0, far: 0 };
   function layTrack() {
     if (!rail || !track || !hgArt) return;
     const k = hgArt.getBoundingClientRect().width / 560 || 1;
     const W = hero.clientWidth / k, H = hero.clientHeight / k;
     const ys = H - 64; // 駅舎の前
     const yb = H - 26; // 画面の下（下のすそに少し隠れるぶん上げる）
-    const g = 11; // 2本の線路の間
     const r = (n) => Math.round(n * 10) / 10;
-    const chuo = hero.dataset.line === "chuo";
-    paths.near = `M${r(W + 220)} ${r(ys)} L${r(W - 110)} ${r(ys)} C${r(W - 200)} ${r(ys)} ${r(W - 210)} ${r(yb)} ${r(W - 310)} ${r(yb)} L-260 ${r(yb)}`;
-    paths.far = chuo
-      ? `M${r(W + 220)} ${r(ys - g)} L${r(W - 110)} ${r(ys - g)} C${r(W - 200)} ${r(ys - g)} ${r(W - 210)} ${r(yb - g)} ${r(W - 310)} ${r(yb - g)} L-260 ${r(yb - g)}`
-      : `M${r(W + 220)} ${r(ys - g)} L${r(W - 110)} ${r(ys - g)} C${r(W - 200)} ${r(ys - g)} ${r(W - 210)} ${r(yb - g)} ${r(W - 310)} ${r(yb - g)} L${r(W - 420)} ${r(yb - g)} C${r(W - 460)} ${r(yb - g)} ${r(W - 470)} ${r(yb)} ${r(W - 520)} ${r(yb)} L-260 ${r(yb)}`;
+    const d = `M${r(W + 220)} ${r(ys)} L${r(W - 110)} ${r(ys)} C${r(W - 200)} ${r(ys)} ${r(W - 210)} ${r(yb)} ${r(W - 310)} ${r(yb)} L-260 ${r(yb)}`;
     rail.style.width = `${r(W)}px`;
     rail.style.height = `${r(H)}px`;
     track.setAttribute("viewBox", `0 0 ${r(W)} ${r(H)}`);
-    const lay = (d) =>
+    track.innerHTML =
       `<path d="${d}" fill="none" stroke="#c4bdb1" stroke-width="13" stroke-linejoin="round"/>` +
       `<path d="${d}" fill="none" stroke="#8a7a68" stroke-width="10" stroke-dasharray="3 5"/>` +
       `<path d="${d}" fill="none" stroke="#6f747b" stroke-width="1.6" transform="translate(0 -2.4)"/>` +
       `<path d="${d}" fill="none" stroke="#6f747b" stroke-width="1.6" transform="translate(0 2.4)"/>`;
-    track.innerHTML = lay(paths.far) + lay(paths.near);
-    const ps = track.querySelectorAll("path");
-    railLen = { far: ps[0].getTotalLength(), near: ps[4].getTotalLength() };
-    for (const el of Object.values(pool).flat()) el.dataset.p = ""; // 線が変わったので付け直す
+    railPath = d;
+    railLen = track.querySelector("path").getTotalLength();
+    for (const el of Object.values(pool).flat()) el.style.offsetPath = `path("${d}")`;
   }
   layTrack();
   addEventListener("resize", layTrack);
@@ -288,7 +280,7 @@
     let near = false; // 1分以内に列車が出てくるか、いま見えている
     const n = jstNow();
     const live = CAN_RUN && heroSeen && !document.hidden && hero.dataset.scene === "station" && ttRuns.length &&
-      railLen.near && n.toISOString().slice(0, 10) <= (TT?.validUntil || "0000");
+      railLen && n.toISOString().slice(0, 10) <= (TT?.validUntil || "0000");
     if (live) {
       const now = n.getUTCHours() * 3600 + n.getUTCMinutes() * 60 + n.getUTCSeconds() + n.getUTCMilliseconds() / 1000;
       const hol = holidayToday(n);
@@ -296,9 +288,8 @@
         if ((t.days === "w" && hol) || (t.days === "h" && !hol)) continue;
         const ref = t.pass ? t.a : (t.d ?? t.a);
         if (Math.abs(now - ref) > 900) continue; // 前後15分の列車だけ
-        const side = t.dir === "L" ? "far" : "near";
         const p = where(t, now);
-        if (!p || p.at < -40 || p.at > railLen[side] + 40) {
+        if (!p || p.at < -40 || p.at > railLen + 40) {
           if (Math.abs(now - ref) < 120) near = true;
           continue;
         }
@@ -307,11 +298,11 @@
         let el = pool[t.kind][used[t.kind]];
         if (!el) {
           el = tmpl[t.kind].cloneNode(true);
+          el.style.offsetPath = `path("${railPath}")`;
           tmpl[t.kind].after(el);
           pool[t.kind].push(el);
         }
         used[t.kind]++;
-        if (el.dataset.p !== side) { el.style.offsetPath = `path("${paths[side]}")`; el.dataset.p = side; }
         el.classList.add("run");
         el.style.offsetDistance = `${p.at.toFixed(1)}px`;
         el.style.transform = t.dir === "R" ? "scaleX(-1)" : "";
@@ -333,9 +324,6 @@
       // フッターのやつぼしも、寝ている時間だけ巣で寝る（ほかの時間は起きている）
       footBird?.classList.toggle("sleep", s.mood === "sleeping");
       footBird?.classList.toggle("nest", s.mood === "sleeping");
-      // 寝ている間は、列車は巣の奥を通る（起きているときはやつぼしの手前）
-      const birdEl = hero.querySelector(".hero-bird");
-      if (rail && birdEl) (s.mood === "sleeping" ? birdEl.parentNode.insertBefore(rail, hero.querySelector(".hero-jizo") || birdEl) : birdEl.after(rail));
       text.textContent = s.text;
       setSky(s.sky);
       setScene(s);
