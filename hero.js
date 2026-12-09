@@ -74,6 +74,7 @@
   function setScene(s) {
     const scene = SCENES.includes(s?.scene) ? s.scene : "";
     hero.dataset.scene = scene;
+    if (scene === "station") requestAnimationFrame(() => layTrack());
     hero.dataset.nobeyama = s?.nobeyama ? "1" : "0";
     const label = scene ? signName(s.place || "", scene) : "";
     for (const t of names) {
@@ -178,6 +179,33 @@
     }
   }
   addEventListener("resize", () => drawSky());
+
+  // 線路：駅舎の前から、丘の手前を左へカーブして下り、画面の下を通る。列車はこの線の上を走る
+  // 丘（.hg-art）の中の座標で引く。スマホでは .hg-art ごと縮むので、画面の大きさを縮尺で割る
+  const rail = hero.querySelector(".hg-rail");
+  const track = hero.querySelector(".rail-track");
+  const train = hero.querySelector(".hg-rail .train");
+  const hgArt = hero.querySelector(".hg-art");
+  function layTrack() {
+    if (!rail || !track || !train || !hgArt) return;
+    const k = hgArt.getBoundingClientRect().width / 560 || 1;
+    const W = hero.clientWidth / k, H = hero.clientHeight / k;
+    const ys = H - 64; // 駅舎の前
+    const yb = H - 32; // 画面の下（下のすそに少し隠れるぶん上げる）
+    const r = (n) => Math.round(n * 10) / 10;
+    const d = `M${r(W + 220)} ${r(ys)} L${r(W - 190)} ${r(ys)} C${r(W - 270)} ${r(ys)} ${r(W - 290)} ${r(yb)} ${r(W - 400)} ${r(yb)} L-260 ${r(yb)}`;
+    rail.style.width = `${r(W)}px`;
+    rail.style.height = `${r(H)}px`;
+    track.setAttribute("viewBox", `0 0 ${r(W)} ${r(H)}`);
+    track.innerHTML =
+      `<path d="${d}" fill="none" stroke="#c4bdb1" stroke-width="13" stroke-linejoin="round"/>` +
+      `<path d="${d}" fill="none" stroke="#8a7a68" stroke-width="10" stroke-dasharray="3 5"/>` +
+      `<path d="${d}" fill="none" stroke="#6f747b" stroke-width="1.6" transform="translate(0 -2.4)"/>` +
+      `<path d="${d}" fill="none" stroke="#6f747b" stroke-width="1.6" transform="translate(0 2.4)"/>`;
+    train.style.offsetPath = `path("${d}")`;
+  }
+  layTrack();
+  addEventListener("resize", layTrack);
 
   async function load() {
     try {
