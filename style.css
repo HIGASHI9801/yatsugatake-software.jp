@@ -372,11 +372,20 @@ h1,h2,h3,p,dl,dd{margin:0}
 .hero[data-scene=summit][data-phase=night] .hero-unkai{filter:brightness(.38) saturate(.5)}
 @keyframes unkai{from{transform:translateX(0)}to{transform:translateX(-24px)}}
 /* 駅：ときどき2両の列車が通る */
-.hero-rail{display:none;position:absolute;left:0;right:0;bottom:10px;height:40px;border-bottom:3px solid rgba(90,96,104,.55)}
+.hero-rail{display:none;position:absolute;inset:0;pointer-events:none}
 .hero[data-scene=station] .hero-rail{display:block}
-.hero-rail .train{position:absolute;left:0;bottom:0;width:190px;height:34px;animation:train 32s linear infinite;animation-delay:-6s}
-@keyframes train{0%{transform:translateX(100vw)}45%,100%{transform:translateX(-220px)}}
-.hero[data-phase=night] .hero-rail .win{fill:#ffd978}
+/* 駅舎は奥、線路と列車は丘とやつぼしの手前。線路の形は hero.js が画面の幅に合わせて引く */
+.rail-back{position:absolute;right:0;bottom:0;width:560px;height:260px;overflow:visible}
+.hg-rail{display:none;position:absolute;right:0;bottom:0;pointer-events:none}
+.hero[data-scene=station] .hg-rail{display:block}
+.hero[data-phase=night] .hg-rail{filter:brightness(.42) saturate(.6)}
+.hero[data-phase=dusk] .hg-rail,.hero[data-phase=dawn] .hg-rail{filter:brightness(.82) saturate(.85)}
+.rail-track{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.hg-rail .train{position:absolute;left:0;top:0;width:190px;height:34px;offset-anchor:50% 100%;offset-rotate:auto 180deg;offset-distance:100%;animation:train 32s linear infinite;animation-delay:-6s}
+@keyframes train{0%{offset-distance:0%}45%,100%{offset-distance:100%}}
+.hero[data-phase=dusk] .rail-back,.hero[data-phase=dawn] .rail-back{filter:brightness(.82) saturate(.85)}
+.hero[data-weather=rain] .rail-back{filter:saturate(.75) brightness(.92)}
+.hero[data-phase=night] .hg-rail .car rect[fill="#5d7184"]{fill:#ffd978}
 /* 木：カラマツと白樺。季節で色が変わる。4月は桜 */
 .t-larch-leaf{fill:#5f8f4a}.t-birch-leaf{fill:#79a85a}
 .t-bare,.t-sakura,.sc-sunflowers{display:none}
@@ -410,8 +419,8 @@ h1,h2,h3,p,dl,dd{margin:0}
   .hero[data-mood=moving] .hero-caption{right:16px}
   .hero-dish{left:4%;bottom:14px;width:40px}
   .hero-unkai{height:90px}
-  .hero-rail{bottom:6px;height:28px}
-  .hero-rail .train{width:130px;height:23px}
+  .rail-back{transform:scale(.66);transform-origin:right bottom}
+  .hg-rail .train{width:130px;height:23px}
 }
 
 /* ===== サイト全体：トップの空とテイストを合わせる（黄金色のラベル・丸いカード・稜線の区切り・夜空のお問い合わせ・やつぼし） ===== */
