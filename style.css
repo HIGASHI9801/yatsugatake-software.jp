@@ -570,3 +570,21 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 /* 葉っぱは少し傾けて持っているので、そのぶん横に戻して、雨垂れが画面の真下に落ちるようにする */
 .drips .drip{animation-name:drip-leaf}
 @keyframes drip-leaf{0%{opacity:0;transform:translate(0,0) rotate(8deg) scale(.2)}35%{opacity:1;transform:translate(0,0) rotate(8deg) scale(1)}45%{opacity:1;transform:translate(-.3px,2px) rotate(8deg) scale(.9,1.15)}85%{opacity:.9;transform:translate(-8.7px,62px) rotate(8deg) scale(.8,1.2)}100%{opacity:0;transform:translate(-9.8px,70px) rotate(8deg) scale(.6)}}
+/* 寒い日（0℃以下）は羽をふくらませる。雪の日は降り続くほど雪が積もる（data-pile 0〜3） */
+.hb-puff,.hb-snow,.hb-legs-short{display:none}
+.hb-snow{fill:#fff;stroke:#c9d6e6;stroke-width:1;transform-box:fill-box;transform-origin:50% 100%}
+.hero[data-cold="1"] .hero-bird .hb-round{display:none}
+.hero[data-cold="1"] .hero-bird .hb-puff{display:inline}
+.hero[data-cold="1"] .hero-bird .hb-neck{transform:translate(-3px,8px)}
+.hero[data-cold="1"] .hero-bird .hb-legs{display:none}
+.hero[data-cold="1"]:not([data-phase=night]):not([data-weather=rain]) .hero-bird .hb-legs-short{display:inline}
+.hero:not([data-pile="0"])[data-weather=snow]:not([data-mood=moving]) .hero-bird .hb-snow-head,
+.hero:not([data-pile="0"])[data-weather=snow]:not([data-mood=moving]) .hero-bird .hb-snow-tail,
+.hero:not([data-pile="0"])[data-weather=snow]:not([data-mood=moving]):not([data-cold="1"]) .hero-bird .hb-snow-back,
+.hero:not([data-pile="0"])[data-weather=snow][data-cold="1"]:not([data-mood=moving]) .hero-bird .hb-snow-back-puff{display:inline}
+.hero[data-pile="1"] .hero-bird .hb-snow{transform:scale(.8,.35)}
+.hero[data-pile="2"] .hero-bird .hb-snow{transform:scale(.92,.7)}
+/* ふくらんでいる時は、ときどきぶるっと震える（寝ている時は震えない） */
+.hero[data-cold="1"]:not([data-mood=sleeping]) .hero-bird>.hb{animation:hb-shiver 7.3s linear infinite}
+@keyframes hb-shiver{0%,88%,100%{transform:translateX(0)}89%{transform:translateX(-1.6px)}90%{transform:translateX(1.6px)}91%{transform:translateX(-1.4px)}92%{transform:translateX(1.4px)}93%{transform:translateX(-1.1px)}94%{transform:translateX(1px)}95%{transform:translateX(-.6px)}96%{transform:translateX(.4px)}97%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.hero-bird>.hb{animation:none!important}}
