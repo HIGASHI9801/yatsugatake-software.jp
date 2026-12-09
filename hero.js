@@ -210,12 +210,24 @@
     rail.style.height = `${r(H)}px`;
     track.setAttribute("viewBox", `0 0 ${r(W)} ${r(H)}`);
     // 丘のない左側は、線路の下に土手を敷く（浮いて見えないように。色は丘と同じく季節・時間で変わる）
-    const x0 = -260, x1 = W - 280, span = x1 - x0;
-    const wave = [0, 0.2, 0.42, 0.63, 0.82, 1].map((f, i) => [x0 + span * f, yb - 18 + (i % 2 ? -3 : 2)]);
-    const top = wave.slice(1).map(([x, y], i) => `Q${r((wave[i][0] + x) / 2)} ${r(Math.min(wave[i][1], y) - 3)} ${r(x)} ${r(y)}`).join(" ");
+    // 丘のない左側は、線路の後ろになだらかな野山を続ける（丘と同じ色。季節・時間・天気で変わる）
+    // 右の端は丘（.knoll）の斜面に沿って下りて、丘に溶け込む
+    const xe = W - 470; // ここで丘の斜面とつながる
+    const n = Math.max(3, Math.round((xe + 260) / 260));
+    const pts = [];
+    for (let i = 0; i <= n; i++) {
+      const x = -260 + ((xe + 260) * i) / n;
+      const y = i === n ? H - 26 : H - 30 - ((i * 37) % 3) * 6 - (i % 2 ? 0 : 6);
+      pts.push([x, y]);
+    }
+    let top = `M${r(pts[0][0])} ${r(pts[0][1])}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [xa, ya] = pts[i - 1], [xb, yb2] = pts[i], mx = (xa + xb) / 2;
+      top += ` C${r(mx)} ${r(ya)} ${r(mx)} ${r(yb2)} ${r(xb)} ${r(yb2)}`;
+    }
     const bank =
-      `<path class="k-back" d="M${x0} ${r(wave[0][1])} ${top} L${r(x1)} ${r(H + 10)} L${x0} ${r(H + 10)} Z"/>` +
-      `<path class="k-front" d="M${x0} ${r(yb - 3)} Q${r(x0 + span * 0.5)} ${r(yb - 7)} ${r(x1)} ${r(yb - 2)} L${r(x1)} ${r(H + 10)} L${x0} ${r(H + 10)} Z"/>`;
+      `<path class="k-back" d="${top} C${r(xe + 40)} ${r(H - 26)} ${r(xe + 60)} ${r(H - 12)} ${r(xe + 90)} ${r(H + 10)} L-260 ${r(H + 10)} Z"/>` +
+      `<path class="k-front" d="M-260 ${r(yb + 4)} C${r(xe * 0.3)} ${r(yb + 1)} ${r(xe * 0.6)} ${r(yb + 6)} ${r(xe)} ${r(yb + 3)} C${r(xe + 30)} ${r(yb + 2)} ${r(xe + 50)} ${r(H)} ${r(xe + 70)} ${r(H + 10)} L-260 ${r(H + 10)} Z"/>`;
     track.innerHTML = bank +
       `<path d="${d}" fill="none" stroke="#c4bdb1" stroke-width="13" stroke-linejoin="round"/>` +
       `<path d="${d}" fill="none" stroke="#8a7a68" stroke-width="10" stroke-dasharray="3 5"/>` +
