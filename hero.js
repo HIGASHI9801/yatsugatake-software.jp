@@ -209,7 +209,14 @@
     rail.style.width = `${r(W)}px`;
     rail.style.height = `${r(H)}px`;
     track.setAttribute("viewBox", `0 0 ${r(W)} ${r(H)}`);
-    track.innerHTML =
+    // 丘のない左側は、線路の下に土手を敷く（浮いて見えないように。色は丘と同じく季節・時間で変わる）
+    const x0 = -260, x1 = W - 280, span = x1 - x0;
+    const wave = [0, 0.2, 0.42, 0.63, 0.82, 1].map((f, i) => [x0 + span * f, yb - 18 + (i % 2 ? -3 : 2)]);
+    const top = wave.slice(1).map(([x, y], i) => `Q${r((wave[i][0] + x) / 2)} ${r(Math.min(wave[i][1], y) - 3)} ${r(x)} ${r(y)}`).join(" ");
+    const bank =
+      `<path class="k-back" d="M${x0} ${r(wave[0][1])} ${top} L${r(x1)} ${r(H + 10)} L${x0} ${r(H + 10)} Z"/>` +
+      `<path class="k-front" d="M${x0} ${r(yb - 3)} Q${r(x0 + span * 0.5)} ${r(yb - 7)} ${r(x1)} ${r(yb - 2)} L${r(x1)} ${r(H + 10)} L${x0} ${r(H + 10)} Z"/>`;
+    track.innerHTML = bank +
       `<path d="${d}" fill="none" stroke="#c4bdb1" stroke-width="13" stroke-linejoin="round"/>` +
       `<path d="${d}" fill="none" stroke="#8a7a68" stroke-width="10" stroke-dasharray="3 5"/>` +
       `<path d="${d}" fill="none" stroke="#6f747b" stroke-width="1.6" transform="translate(0 -2.4)"/>` +
