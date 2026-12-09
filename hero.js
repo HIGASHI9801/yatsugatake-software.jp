@@ -42,6 +42,9 @@
     hero.dataset.weather = WEATHERS.includes(sky?.weather) ? sky.weather : "partly";
     root.dataset.weather = hero.dataset.weather;
     hero.dataset.heavy = sky?.heavy ? "1" : "0"; // 本降りなら雨宿り
+    hero.dataset.cold = sky?.cold ? "1" : "0"; // 寒い日は羽をふくらませる
+    // 雪が降り続くほど、やつぼしに雪が積もる（0〜3）
+    hero.dataset.pile = hero.dataset.weather === "snow" ? String(Math.max(0, Math.min(3, Number(sky?.snowPile) || 0))) : "0";
     // 月の形（満ち欠け）。空のどこに出るかは drawSky が本物の位置で決める
     moon.setAttribute("d", moonPath(sky?.moon ?? 0.5));
     drawSky();
