@@ -9,7 +9,7 @@
   const credit = hero.querySelector(".hc-credit");
   const moon = hero.querySelector(".sky-moonpath");
   const names = hero.querySelectorAll(".sc-name");
-  const SCENES = ["station", "roadside", "office", "summit", "ranch", "shrine", "crossing"];
+  const SCENES = ["station", "roadside", "office", "summit", "ranch", "shrine", "crossing", "silkroad"];
   const MOODS = ["waiting", "arrived", "bored", "sleeping", "moving", "nest"];
   const PHASES = ["day", "dawn", "dusk", "night"];
   const WEATHERS = ["clear", "partly", "cloudy", "rain", "snow"];
