@@ -386,7 +386,9 @@ h1,h2,h3,p,dl,dd{margin:0}
 .hg-rail .train.ltd{width:284px}
 .hg-rail .train.run{display:block}
 /* 中央本線の駅は駅舎を立派に */
-.st-chuo{display:none}.hero[data-line=chuo] .st-chuo{display:inline}.hero[data-line=chuo] .st-koumi{display:none}
+.st-chuo{display:none}
+/* 清里駅は本物の駅舎の形（白い片流れの屋根と張り出したひさし） */
+.st-kiyosato{display:none}.hero[data-station="清里"] .st-kiyosato{display:inline}.hero[data-station="清里"] .st-koumi,.hero[data-station="清里"] .st-chuo{display:none}.hero[data-line=chuo] .st-chuo{display:inline}.hero[data-line=chuo] .st-koumi{display:none}
 .hero[data-phase=dusk] .rail-back,.hero[data-phase=dawn] .rail-back{filter:brightness(.82) saturate(.85)}
 .hero[data-weather=rain] .rail-back{filter:saturate(.75) brightness(.92)}
 /* 列車の色。夜は車体を暗く、窓と前照灯を灯す（窓のまわりはぼんやり光る） */
