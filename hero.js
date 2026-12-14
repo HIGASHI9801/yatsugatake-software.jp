@@ -77,6 +77,7 @@
     // 駅：中央本線の駅は駅舎を立派に。列車はその駅の時刻表どおりに走る
     const stName = scene === "station" ? String(s?.place || "").replace(/駅$/, "") : "";
     hero.dataset.line = (window.YB_TRAINS?.chuo || []).includes(stName) ? "chuo" : "koumi";
+    hero.dataset.station = stName; // 駅舎の形を駅ごとに描き分けるとき（いまは清里）
     setTimetable(stName);
     if (scene === "station") requestAnimationFrame(() => layTrack());
     hero.dataset.nobeyama = s?.nobeyama ? "1" : "0";
