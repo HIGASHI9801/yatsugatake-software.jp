@@ -353,6 +353,9 @@ h1,h2,h3,p,dl,dd{margin:0}
 /* 三分一湧水館：夜は展望ホールの窓が灯る */
 .hero[data-phase=night] .sb-glass,.hero[data-phase=night] .kh-glass{fill:#ffe9a8}
 .mg-under{fill:#6f9752}.hero[data-season=green] .mg-under{fill:#79a656}.hero[data-season=sakura] .mg-under{fill:#86ad60}.hero[data-season=autumn] .mg-under{fill:#b98a42}.hero[data-season=winter] .mg-under{fill:#9a947c}
+.mg-snow{display:none}.hero:not([data-pile="0"])[data-weather=snow] .mg-snow{display:inline}
+.hero[data-pile="1"] .mg-sd{transform:translateY(1.4px)}.hero[data-pile="2"] .mg-sd{transform:translateY(2.6px)}.hero[data-pile="3"] .mg-sd{transform:translateY(3.8px)}
+.mg-c1,.mg-c2,.mg-c3{display:none}.hero[data-pile="1"] .mg-c1,.hero[data-pile="2"] .mg-c2,.hero[data-pile="3"] .mg-c3{display:inline}
 .mg-bulb{fill:#f3e6c4}.mg-halo{display:none}.hero[data-phase=night] .mg-bulb,.hero[data-phase=dusk] .mg-bulb{fill:#fff}.hero[data-phase=night] .mg-halo,.hero[data-phase=dusk] .mg-halo{display:inline;fill:#fff3b0;opacity:.45}
 
 .hero[data-phase=dusk] .hero-scene,.hero[data-phase=dawn] .hero-scene{filter:brightness(.82) saturate(.85)}
