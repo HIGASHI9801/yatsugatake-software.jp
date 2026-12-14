@@ -350,11 +350,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .hero[data-scene=station] .sc-station,.hero[data-scene=roadside] .sc-roadside,.hero[data-scene=office] .sc-office,
 .hero[data-scene=summit] .sc-summit,.hero[data-scene=ranch] .sc-ranch,.hero[data-scene=shrine] .sc-shrine,.hero[data-scene=crossing] .sc-crossing,
 .hero[data-scene=silkroad] .sc-silkroad,.hero[data-scene=distillery] .sc-distillery,.hero[data-scene=sanbuichi] .sc-sanbuichi{display:inline}
-/* 三分一湧水：落ち口の白い流れと、水面のきらめき */
-.sb-fall{animation:sb-fall 1.6s ease-in-out infinite}.sb-glint line{animation:sb-glint 3.2s ease-in-out infinite}
-.sb-glint line:nth-child(2){animation-delay:-.8s}.sb-glint line:nth-child(3){animation-delay:-1.6s}.sb-glint line:nth-child(4){animation-delay:-2.4s}
-@keyframes sb-fall{0%,100%{opacity:.95}50%{opacity:.6}}@keyframes sb-glint{0%,100%{opacity:0}50%{opacity:.9}}
-@media (prefers-reduced-motion:reduce){.sb-fall,.sb-glint line{animation:none}}
+
 .hero[data-phase=dusk] .hero-scene,.hero[data-phase=dawn] .hero-scene{filter:brightness(.82) saturate(.85)}
 .hero[data-phase=night] .hero-scene,.hero[data-phase=night] .hero-rail{filter:brightness(.42) saturate(.6)}
 .hero[data-weather=rain] .hero-scene{filter:saturate(.75) brightness(.92)}
