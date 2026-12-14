@@ -349,9 +349,14 @@ h1,h2,h3,p,dl,dd{margin:0}
 .sc-prop{display:none}
 .hero[data-scene=station] .sc-station,.hero[data-scene=roadside] .sc-roadside,.hero[data-scene=office] .sc-office,
 .hero[data-scene=summit] .sc-summit,.hero[data-scene=ranch] .sc-ranch,.hero[data-scene=shrine] .sc-shrine,.hero[data-scene=crossing] .sc-crossing,
-.hero[data-scene=silkroad] .sc-silkroad,.hero[data-scene=distillery] .sc-distillery,.hero[data-scene=sanbuichi] .sc-sanbuichi{display:inline}
+.hero[data-scene=silkroad] .sc-silkroad,.hero[data-scene=distillery] .sc-distillery,.hero[data-scene=sanbuichi] .sc-sanbuichi,.hero[data-scene=jissoji] .sc-jissoji{display:inline}
 /* 三分一湧水館：夜は展望ホールの窓が灯る */
 .hero[data-phase=night] .sb-glass{fill:#ffe9a8}
+/* 実相寺の山高神代桜：冠は季節で色を変え、冬は枝だけ */
+.jj-crown{fill:#86ae62}.jj-hi{fill:#9fc477}
+.hero[data-season=sakura] .jj-crown{fill:#f1cbd7}.hero[data-season=sakura] .jj-hi{fill:#fbe7ee}
+.hero[data-season=autumn] .jj-crown{fill:#d4874c}.hero[data-season=autumn] .jj-hi{fill:#e6a95e}
+.hero[data-phase=night][data-season=sakura] .jj-crown{fill:#fff4f8}.hero[data-phase=night][data-season=sakura] .jj-hi{fill:#fff}.jj-twig{display:none}.hero[data-season=winter] .jj-crown,.hero[data-season=winter] .jj-hi{display:none}.hero[data-season=winter] .jj-twig{display:inline}
 
 .hero[data-phase=dusk] .hero-scene,.hero[data-phase=dawn] .hero-scene{filter:brightness(.82) saturate(.85)}
 .hero[data-phase=night] .hero-scene,.hero[data-phase=night] .hero-rail{filter:brightness(.42) saturate(.6)}
