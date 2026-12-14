@@ -352,6 +352,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .hero[data-scene=silkroad] .sc-silkroad,.hero[data-scene=distillery] .sc-distillery,.hero[data-scene=sanbuichi] .sc-sanbuichi,.hero[data-scene=kiyoharu] .sc-kiyoharu,.hero[data-scene=moegi] .sc-moegi{display:inline}
 /* 三分一湧水館：夜は展望ホールの窓が灯る */
 .hero[data-phase=night] .sb-glass,.hero[data-phase=night] .kh-glass{fill:#ffe9a8}
+.mg-under{fill:#6f9752}.hero[data-season=green] .mg-under{fill:#79a656}.hero[data-season=sakura] .mg-under{fill:#86ad60}.hero[data-season=autumn] .mg-under{fill:#b98a42}.hero[data-season=winter] .mg-under{fill:#9a947c}
 .mg-bulb{fill:#f3e6c4}.mg-halo{display:none}.hero[data-phase=night] .mg-bulb,.hero[data-phase=dusk] .mg-bulb{fill:#fff}.hero[data-phase=night] .mg-halo,.hero[data-phase=dusk] .mg-halo{display:inline;fill:#fff3b0;opacity:.45}
 
 .hero[data-phase=dusk] .hero-scene,.hero[data-phase=dawn] .hero-scene{filter:brightness(.82) saturate(.85)}
