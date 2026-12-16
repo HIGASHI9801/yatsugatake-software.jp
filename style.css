@@ -73,6 +73,14 @@ h1,h2,h3,p,dl,dd{margin:0}
 .service-body > .service-note{font-size:14px;line-height:1.7}
 .service .btn{flex:0 0 auto;gap:8px;height:52px;padding:0 28px}
 .service .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (min-width:961px){
+  .web .service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;background:none;border:0;border-radius:0;box-shadow:none}
+  .web .service{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:28px;padding:36px 40px;background:#fff;border:1px solid #e6ebf1;border-radius:16px;box-shadow:0 8px 24px rgba(23,43,87,.06)}
+  .web .service + .service{border-top:1px solid #e6ebf1}
+  .web .service-body{flex:1 1 auto;width:100%}
+  .web .service h3{font-size:24px}
+  .web .service .btn{margin-top:auto}
+}
 
 /* 公開中のアプリ：1件＝1行。増えたら <li class="app"> を足す */
 .apps{background:#fff;padding-bottom:0}
@@ -635,3 +643,20 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 .hero[data-cold="1"]:not([data-mood=sleeping]) .hero-bird>.hb{animation:hb-shiver 7.3s linear infinite}
 @keyframes hb-shiver{0%,88%,100%{transform:translateX(0)}89%{transform:translateX(-1.6px)}90%{transform:translateX(1.6px)}91%{transform:translateX(-1.4px)}92%{transform:translateX(1.4px)}93%{transform:translateX(-1.1px)}94%{transform:translateX(1px)}95%{transform:translateX(-.6px)}96%{transform:translateX(.4px)}97%{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){.hero-bird>.hb{animation:none!important}}
+@media (max-width:640px){
+  .web .service-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding:4px var(--pad) 24px;background:none;border:0;border-radius:0;box-shadow:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .web .service-list::-webkit-scrollbar{display:none}
+  .web .service{flex:0 0 84%;scroll-snap-align:start;padding:28px 24px;background:#fff;border:1px solid #e6ebf1;border-radius:16px;box-shadow:0 8px 24px rgba(23,43,87,.06)}
+  .web .service + .service{border-top:1px solid #e6ebf1}
+  .web .service-body{flex:1 1 auto}
+  .web .service .btn{margin-top:auto}
+}
+.service{transition:box-shadow .2s,border-color .2s}
+.service-link{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;font-size:16px;font-weight:700;color:var(--accent,#27457F);text-decoration:none}
+.service-link span{transition:transform .2s}
+.service-link::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.service-link:focus-visible{outline:none}
+.service:has(.service-link:focus-visible){outline:3px solid #E2A62E;outline-offset:3px}
+.service:hover .service-link span{transform:translateX(4px)}
+.web .service:hover{box-shadow:0 12px 32px rgba(23,43,87,.12);border-color:#c9d5e2}
+.web .service .service-link{margin-top:auto}
