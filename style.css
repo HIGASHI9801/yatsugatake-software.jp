@@ -111,6 +111,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .representative .rep-name{font-weight:700;margin-bottom:12px}
 .representative .rep-name span{font-weight:400;font-size:14px;color:var(--sub)}
 .representative p+p{margin-top:12px}
+.trademark-note{margin-top:32px;font-size:12px;line-height:1.7;color:var(--sub)}
 
 .contact{background:var(--accent);color:#fff}
 .contact .wrap{display:flex;align-items:center;justify-content:space-between;gap:64px}
