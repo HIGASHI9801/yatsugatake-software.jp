@@ -651,3 +651,12 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
   .web .service-body{flex:1 1 auto}
   .web .service .btn{margin-top:auto}
 }
+.service{transition:box-shadow .2s,border-color .2s}
+.service-link{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;font-size:16px;font-weight:700;color:var(--accent,#27457F);text-decoration:none}
+.service-link span{transition:transform .2s}
+.service-link::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.service-link:focus-visible{outline:none}
+.service:has(.service-link:focus-visible){outline:3px solid #E2A62E;outline-offset:3px}
+.service:hover .service-link span{transform:translateX(4px)}
+.web .service:hover{box-shadow:0 12px 32px rgba(23,43,87,.12);border-color:#c9d5e2}
+.web .service .service-link{margin-top:auto}
