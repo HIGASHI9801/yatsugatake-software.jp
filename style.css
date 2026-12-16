@@ -101,10 +101,17 @@ h1,h2,h3,p,dl,dd{margin:0}
 .company{background:#fff}
 .company .wrap{display:flex;gap:80px}
 .company .heading{width:320px;flex-shrink:0}
-.profile{flex-grow:1;display:grid;grid-template-columns:200px 1fr;font-size:16px;line-height:1.8}
+.company-body{flex-grow:1;min-width:0}
+.profile{display:grid;grid-template-columns:200px 1fr;font-size:16px;line-height:1.8}
 .profile dt,.profile dd{padding:20px 0;border-top:1px solid var(--line)}
 .profile dt{font-weight:700}
 .profile dt:last-of-type,.profile dd:last-of-type{border-bottom:1px solid var(--line)}
+.representative{margin-top:56px;font-size:16px;line-height:1.9}
+.representative h3{font-size:20px;margin:0 0 16px}
+.representative .rep-name{font-weight:700;margin-bottom:12px}
+.representative .rep-name span{font-weight:400;font-size:14px;color:var(--sub)}
+.representative p+p{margin-top:12px}
+.trademark-note{margin-top:32px;font-size:12px;line-height:1.7;color:var(--sub)}
 
 .contact{background:var(--accent);color:#fff}
 .contact .wrap{display:flex;align-items:center;justify-content:space-between;gap:64px}
