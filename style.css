@@ -662,4 +662,4 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 .web .service .service-link{margin-top:auto}
 .company .wrap{flex-direction:column;gap:48px}
 .company .heading{width:auto}
-.company-body{width:100%;max-width:720px;margin:0 auto}
+.company-body{width:100%;max-width:880px;margin:0 auto}
