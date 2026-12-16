@@ -643,3 +643,11 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 .hero[data-cold="1"]:not([data-mood=sleeping]) .hero-bird>.hb{animation:hb-shiver 7.3s linear infinite}
 @keyframes hb-shiver{0%,88%,100%{transform:translateX(0)}89%{transform:translateX(-1.6px)}90%{transform:translateX(1.6px)}91%{transform:translateX(-1.4px)}92%{transform:translateX(1.4px)}93%{transform:translateX(-1.1px)}94%{transform:translateX(1px)}95%{transform:translateX(-.6px)}96%{transform:translateX(.4px)}97%{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){.hero-bird>.hb{animation:none!important}}
+@media (max-width:640px){
+  .web .service-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding:4px var(--pad) 24px;background:none;border:0;border-radius:0;box-shadow:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .web .service-list::-webkit-scrollbar{display:none}
+  .web .service{flex:0 0 84%;scroll-snap-align:start;padding:28px 24px;background:#fff;border:1px solid #e6ebf1;border-radius:16px;box-shadow:0 8px 24px rgba(23,43,87,.06)}
+  .web .service + .service{border-top:1px solid #e6ebf1}
+  .web .service-body{flex:1 1 auto}
+  .web .service .btn{margin-top:auto}
+}
