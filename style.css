@@ -73,6 +73,14 @@ h1,h2,h3,p,dl,dd{margin:0}
 .service-body > .service-note{font-size:14px;line-height:1.7}
 .service .btn{flex:0 0 auto;gap:8px;height:52px;padding:0 28px}
 .service .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (min-width:961px){
+  .web .service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;background:none;border:0;border-radius:0;box-shadow:none}
+  .web .service{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:28px;padding:36px 40px;background:#fff;border:1px solid #e6ebf1;border-radius:16px;box-shadow:0 8px 24px rgba(23,43,87,.06)}
+  .web .service + .service{border-top:1px solid #e6ebf1}
+  .web .service-body{flex:1 1 auto;width:100%}
+  .web .service h3{font-size:24px}
+  .web .service .btn{margin-top:auto}
+}
 
 /* 公開中のアプリ：1件＝1行。増えたら <li class="app"> を足す */
 .apps{background:#fff;padding-bottom:0}
