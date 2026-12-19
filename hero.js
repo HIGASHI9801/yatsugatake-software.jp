@@ -190,14 +190,45 @@
   const rail = hero.querySelector(".hg-rail");
   const track = hero.querySelector(".rail-track");
   const hgArt = hero.querySelector(".hg-art");
+  // 列車の絵（1本の SVG）を車両ごとに切り分ける。車両は1両ずつ、前後の台車をそれぞれ線路の上に置くので、
+  // カーブや坂では前の車両から順に向きを変える
+  // 車両の間隔は 94（車体 90＋連結器 4）。i 両目は x = 94*i から幅 94 の範囲に描いてある。台車は車両の真ん中から ±27
+  const PITCH = 94, BOGIE = 27;
+  function splitCars(svg) {
+    if (!svg) return null;
+    const box = document.createElement("div");
+    box.className = svg.getAttribute("class");
+    const cars = svg.querySelectorAll(":scope > g.car").length;
+    const W = svg.viewBox.baseVal.width;
+    for (let i = 0; i < cars; i++) {
+      const c = svg.cloneNode(true);
+      c.removeAttribute("class");
+      c.classList.add("tcar");
+      c.setAttribute("viewBox", `${PITCH * i} -4 ${PITCH} 38`);
+      c.setAttribute("overflow", "hidden");
+      if (i > 0) c.querySelector("defs")?.remove(); // 光のぼかしは1か所で足りる
+      c.querySelectorAll(":scope > g.car").forEach((g, j) => { if (j !== i) g.remove(); });
+      // 車両の外の飾り（連結器・パンタグラフ）は、置いてある x で持ち主の車両を決める
+      [...c.children].forEach((el) => {
+        if (el.matches("g.car, defs")) return;
+        const xs = (el.getAttribute("x") ?? el.querySelector("path")?.getAttribute("d")?.match(/[ML]\s*([\d.]+)/)?.[1]);
+        const xv = Number(xs);
+        if (Number.isFinite(xv) && (xv < PITCH * i || xv >= PITCH * (i + 1))) el.remove();
+      });
+      c.dataset.dx = String(PITCH * i + PITCH / 2 - W / 2); // 列車の真ん中から、この車両の真ん中まで
+      box.append(c);
+    }
+    svg.replaceWith(box);
+    return box;
+  }
   const tmpl = {
-    l: hero.querySelector(".hg-rail .train.local"),
-    m: hero.querySelector(".hg-rail .train.emu"),
-    e: hero.querySelector(".hg-rail .train.ltd"),
+    l: splitCars(hero.querySelector(".hg-rail .train.local")),
+    m: splitCars(hero.querySelector(".hg-rail .train.emu")),
+    e: splitCars(hero.querySelector(".hg-rail .train.ltd")),
   };
   const pool = { l: [tmpl.l], m: [tmpl.m], e: [tmpl.e] };
   // 線路は1本（単線）。上りも下りも同じ線を走り、駅ですれ違う
-  let railPath = "", railLen = 0;
+  let railPath = "", railLen = 0, railEl = null;
   const STOP = 325; // 線の始まりから駅舎の前（列車が停まるところ）まで
   function layTrack() {
     if (!rail || !track || !hgArt) return;
@@ -235,8 +266,8 @@
       `<path d="${d}" fill="none" stroke="#6f747b" stroke-width="1.6" transform="translate(0 -2.4)"/>` +
       `<path d="${d}" fill="none" stroke="#6f747b" stroke-width="1.6" transform="translate(0 2.4)"/>`;
     railPath = d;
-    railLen = track.querySelector("path").getTotalLength();
-    for (const el of Object.values(pool).flat()) el.style.offsetPath = `path("${d}")`;
+    railEl = track.querySelector('path[stroke-width="13"]');
+    railLen = railEl.getTotalLength();
   }
   layTrack();
   addEventListener("resize", layTrack);
@@ -244,7 +275,7 @@
   // ---- 時刻表どおりの列車（trains.js） ----
   // 普通は駅舎の前で停まって発車する。特急の通過はそのまま走り抜ける
   const TT = window.YB_TRAINS;
-  const CAN_RUN = !!(window.CSS && CSS.supports && CSS.supports("offset-path", 'path("M0 0 L1 1")'));
+  const CAN_RUN = !!(window.SVGPathElement && SVGPathElement.prototype.getPointAtLength);
   const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches; // 動きを減らす設定：停車中の列車だけ見せる
   let ttRuns = [];
   let ttTerminal = false;
@@ -318,14 +349,24 @@
         let el = pool[t.kind][used[t.kind]];
         if (!el) {
           el = tmpl[t.kind].cloneNode(true);
-          el.style.offsetPath = `path("${railPath}")`;
           tmpl[t.kind].after(el);
           pool[t.kind].push(el);
         }
         used[t.kind]++;
         el.classList.add("run");
-        el.style.offsetDistance = `${p.at.toFixed(1)}px`;
-        el.style.transform = t.dir === "R" ? "scaleX(-1)" : "";
+        // L（左へ進む）は先頭が左＝線の先のほう。R は絵を左右反転して、先頭が右＝線の手前のほう
+        const sgn = t.dir === "L" ? -1 : 1;
+        el.querySelectorAll(".tcar").forEach((c) => {
+          const at = p.at + sgn * Number(c.dataset.dx);
+          if (at < BOGIE || at > railLen - BOGIE) { c.style.visibility = "hidden"; return; }
+          c.style.visibility = "";
+          // 前後の台車の位置（線の始まり＝右寄りが a、終わり＝左寄りが b）。車体は b から a への向きに傾ける
+          const a = railEl.getPointAtLength(at - BOGIE), b = railEl.getPointAtLength(at + BOGIE);
+          const ang = Math.atan2(a.y - b.y, a.x - b.x);
+          const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+          c.style.transform = `translate(${mx.toFixed(1)}px,${my.toFixed(1)}px) rotate(${ang.toFixed(4)}rad)` +
+            `${t.dir === "R" ? " scaleX(-1)" : ""} translate(-47px,-38px)`;
+        });
         el.style.opacity = String(p.op);
       }
     }

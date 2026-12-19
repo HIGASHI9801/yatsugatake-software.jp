@@ -406,8 +406,8 @@ h1,h2,h3,p,dl,dd{margin:0}
 .hero[data-phase=night] .rail-track{filter:brightness(.42) saturate(.6)}
 .hero[data-phase=dusk] .hg-rail,.hero[data-phase=dawn] .hg-rail{filter:brightness(.82) saturate(.85)}
 .rail-track{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
-.hg-rail .train{position:absolute;left:0;top:0;width:190px;height:34px;offset-anchor:50% 100%;offset-rotate:auto 180deg;display:none}
-.hg-rail .train.ltd{width:284px}
+.hg-rail .train{display:none}
+.hg-rail .tcar{position:absolute;left:0;top:0;width:94px;height:38px;transform-origin:0 0}
 .hg-rail .train.run{display:block}
 /* 中央本線の駅は駅舎を立派に */
 .st-chuo{display:none}
@@ -663,3 +663,7 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 .company .wrap{flex-direction:column;gap:48px}
 .company .heading{width:auto}
 .company-body{width:100%;max-width:880px;margin:0 auto}
+@media (max-width:640px){
+  #local .service-list{margin-left:0;margin-right:0;border:1px solid #e6ebf1;border-radius:16px}
+  #local .service{padding:28px 24px}
+}
