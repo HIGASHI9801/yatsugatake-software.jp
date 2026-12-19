@@ -663,3 +663,7 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 .company .wrap{flex-direction:column;gap:48px}
 .company .heading{width:auto}
 .company-body{width:100%;max-width:880px;margin:0 auto}
+@media (max-width:640px){
+  #local .service-list{margin-left:0;margin-right:0;border:1px solid #e6ebf1;border-radius:16px}
+  #local .service{padding:28px 24px}
+}
