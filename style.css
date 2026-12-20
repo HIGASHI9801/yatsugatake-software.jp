@@ -667,3 +667,9 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
   #local .service-list{margin-left:0;margin-right:0;border:1px solid #e6ebf1;border-radius:16px}
   #local .service{padding:28px 24px}
 }
+.app-foot{align-items:center;flex-wrap:wrap;gap:16px 24px}
+.app-sibling{order:-1;flex:1 1 260px;margin:0;font-size:14px;line-height:1.7;color:var(--sub)}
+.app-sibling a{color:#27457F;font-weight:700;text-underline-offset:3px;white-space:nowrap}
+@media (max-width:640px){
+  .app-sibling{order:0;flex-basis:100%;text-align:center}
+}
