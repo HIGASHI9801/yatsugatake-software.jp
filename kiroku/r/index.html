@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>試合の結果 | バスケットボール記録係</title>
+<style>
+  :root { --navy: #172B57; --ink: #111827; --dim: #5B6472; --line: #D5DAE2; --bg: #F5F7FA; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.6; }
+  header { background: var(--navy); color: #fff; padding: 12px 16px; font-size: 14px; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  .card { background: var(--navy); color: #F8FAFC; border-radius: 16px; padding: 16px; }
+  .date { color: #B6C2D6; font-size: 13px; }
+  .score { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .score .name { flex: 1; text-align: center; font-weight: 700; font-size: 17px; overflow-wrap: anywhere; }
+  .score .num { font-size: 44px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .periods { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; margin-top: 8px;
+    font-size: 14px; font-variant-numeric: tabular-nums; }
+  h2 { font-size: 16px; margin: 24px 0 4px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right;
+    font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; overflow-wrap: anywhere; }
+  th { font-size: 13px; color: var(--dim); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  .note, footer { color: var(--dim); font-size: 13px; }
+  footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header id="app-name">バスケットボール記録係</header>
+<main>
+  <div id="result" class="hidden">
+    <div class="card">
+      <div class="date" id="date"></div>
+      <div class="score">
+        <div class="name" id="name-a"></div>
+        <div class="num" id="score"></div>
+        <div class="name" id="name-b"></div>
+      </div>
+      <div class="periods" id="periods"></div>
+    </div>
+    <div id="players"></div>
+  </div>
+  <p id="empty" class="hidden"></p>
+</main>
+<footer>
+  <p id="privacy"></p>
+  <p>合同会社八ヶ岳ソフトウェア開発</p>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var ja = (navigator.language || 'ja').toLowerCase().indexOf('ja') === 0;
+  var text = ja ? {
+    app: 'バスケットボール記録係', title: '試合の結果',
+    empty: 'この画面は、アプリ「バスケットボール記録係」の QR コードを読み取ると、試合の結果が出るページです。読み取った内容が見つからないか、こわれています。',
+    privacy: 'この結果は、読み取った QR コードの中に入っていたものです。このページは、結果をサーバーに送らず、保存もしません。',
+    player: '選手', points: '得点', fouls: 'ファウル', total: '計', half1: '前半', half2: '後半', game: '試合'
+  } : {
+    app: 'Basketball Scorekeeper', title: 'Game result',
+    empty: 'This page shows a game result when you scan a QR code from the Basketball Scorekeeper app. No result was found in the link, or it is damaged.',
+    privacy: 'This result was inside the QR code you scanned. This page does not send it to a server and does not store it.',
+    player: 'Player', points: 'PTS', fouls: 'Fouls', total: 'Total', half1: '1st half', half2: '2nd half', game: 'Game'
+  };
+  document.documentElement.lang = ja ? 'ja' : 'en';
+  document.title = text.title + ' | ' + text.app;
+  byId('app-name').textContent = text.app;
+  byId('privacy').textContent = text.privacy;
+
+  function byId(id) { return document.getElementById(id); }
+  function el(tag, value, className) {
+    var node = document.createElement(tag);
+    if (value !== undefined) node.textContent = value;  // いつも文字として入れる（HTML としては解釈させない）
+    if (className) node.className = className;
+    return node;
+  }
+  function str(value, max) { return typeof value === 'string' ? value.slice(0, max) : ''; }
+  function num(value) { return typeof value === 'number' && isFinite(value) ? Math.max(0, Math.min(9999, Math.round(value))) : 0; }
+  function list(value, max) { return Array.isArray(value) ? value.slice(0, max) : []; }
+
+  function decode(hash) {
+    var code = hash.replace(/^#/, '');
+    if (!code || code.length > 6000 || !/^[A-Za-z0-9_-]+$/.test(code)) return null;
+    var base64 = code.replace(/-/g, '+').replace(/_/g, '/');
+    while (base64.length % 4) base64 += '=';
+    var binary = atob(base64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    var data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    if (!Array.isArray(data) || data.length < 10 || data[0] !== 1 || data[1] !== 'b') return null;
+    return data;
+  }
+
+  function periodLabel(periods, p) {
+    if (p > periods) return 'OT' + (p - periods);
+    if (periods === 1) return text.game;
+    if (periods === 2) return p === 1 ? text.half1 : text.half2;
+    return 'Q' + p;
+  }
+
+  function show(data) {
+    var periods = Math.max(1, Math.min(8, num(data[3])));
+    var nameA = str(data[4], 40), nameB = str(data[5], 40);
+    var scoresA = list(data[6], 12).map(num), scoresB = list(data[7], 12).map(num);
+    var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+    var minutes = typeof data[2] === 'number' && isFinite(data[2]) ? data[2] : NaN;
+    var date = new Date(minutes * 60000);
+    byId('date').textContent = isNaN(date.getTime()) ? '' :
+      date.toLocaleDateString(ja ? 'ja-JP' : undefined, { year: 'numeric', month: 'short', day: 'numeric', weekday: 'short' });
+    byId('name-a').textContent = nameA;
+    byId('name-b').textContent = nameB;
+    byId('score').textContent = sum(scoresA) + ' - ' + sum(scoresB);
+    var count = Math.max(scoresA.length, scoresB.length);
+    if (count > 1) {
+      for (var p = 1; p <= count; p++) {
+        byId('periods').appendChild(
+          el('span', periodLabel(periods, p) + '  ' + (scoresA[p - 1] || 0) + '-' + (scoresB[p - 1] || 0)));
+      }
+    }
+    [[nameA, data[8]], [nameB, data[9]]].forEach(function (team) {
+      var rows = list(team[1], 30);
+      if (!rows.length) return;
+      var wrap = byId('players');
+      wrap.appendChild(el('h2', team[0]));
+      var table = el('table');
+      var head = el('tr');
+      [text.player, text.points, text.fouls].forEach(function (h) { head.appendChild(el('th', h)); });
+      table.appendChild(head);
+      rows.forEach(function (row) {
+        if (!Array.isArray(row)) return;
+        var label = [str(row[0], 3), str(row[1], 30)].filter(Boolean).join(' ');
+        var tr = el('tr');
+        tr.appendChild(el('td', label || '-'));
+        tr.appendChild(el('td', String(num(row[2]))));
+        tr.appendChild(el('td', String(num(row[3]))));
+        table.appendChild(tr);
+      });
+      wrap.appendChild(table);
+    });
+    byId('result').className = '';
+  }
+
+  var data = null;
+  try { data = decode(location.hash); } catch (e) { data = null; }
+  if (data) {
+    show(data);
+  } else {
+    byId('empty').textContent = text.empty;
+    byId('empty').className = 'note';
+  }
+})();
+</script>
+</body>
+</html>
