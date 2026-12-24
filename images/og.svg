@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#172B57"/>
+<circle cx="280" cy="315" r="190" fill="#E1E9F5"/>
+<g transform="translate(142.4 172.8) scale(8.6)" fill="none" stroke="#27457F" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 25 L11 13 L15.5 18.5 L21 9 L29 25"/></g>
+<text x="528" y="196" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif" font-size="30" font-weight="500" fill="#FBFCFE">合同会社</text>
+<text x="526" y="268" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif" font-size="56" font-weight="700" fill="#FFFFFF">八ヶ岳ソフトウェア開発</text>
+<text x="528" y="346" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif" font-size="32" font-weight="400" fill="#E6EBF4">山梨県北杜市を拠点に、</text>
+<text x="528" y="398" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif" font-size="32" font-weight="400" fill="#E6EBF4">モバイルアプリの開発と</text>
+<text x="528" y="450" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif" font-size="32" font-weight="400" fill="#E6EBF4">ソフトウェア開発の技術支援</text>
+<text x="528" y="524" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif" font-size="24" font-weight="400" fill="#E2A62E">yatsugatake-software.jp</text>
+</svg>
