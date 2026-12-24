@@ -28,6 +28,7 @@
   th { font-size: 13px; color: var(--dim); font-weight: 600; }
   tr:last-child td { border-bottom: 0; }
   .note, footer { color: var(--dim); font-size: 13px; }
+  footer a { color: var(--navy); }
   footer { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; }
   .hidden { display: none; }
 </style>
@@ -51,6 +52,7 @@
 </main>
 <footer>
   <p id="privacy"></p>
+  <p><span id="get-app-before"></span><a id="get-app-link" href="https://play.google.com/store/apps/details?id=jp.yatsugatake_software.scorekeeper.basket" rel="noopener">Google Play</a><span id="get-app-after"></span></p>
   <p>合同会社八ヶ岳ソフトウェア開発</p>
 </footer>
 <script>
@@ -61,17 +63,21 @@
     app: 'バスケットボール記録係', title: '試合の結果',
     empty: 'この画面は、アプリ「バスケットボール記録係」の QR コードを読み取ると、試合の結果が出るページです。読み取った内容が見つからないか、こわれています。',
     privacy: 'この結果は、読み取った QR コードの中に入っていたものです。このページは、結果をサーバーに送らず、保存もしません。',
+    getAppBefore: 'アプリ「バスケットボール記録係」（Android）は ', getAppAfter: ' にあります。',
     player: '選手', points: '得点', fouls: 'ファウル', total: '計', half1: '前半', half2: '後半', game: '試合'
   } : {
     app: 'Basketball Scorekeeper', title: 'Game result',
     empty: 'This page shows a game result when you scan a QR code from the Basketball Scorekeeper app. No result was found in the link, or it is damaged.',
     privacy: 'This result was inside the QR code you scanned. This page does not send it to a server and does not store it.',
+    getAppBefore: 'The Basketball Scorekeeper app (Android) is on ', getAppAfter: '.',
     player: 'Player', points: 'PTS', fouls: 'Fouls', total: 'Total', half1: '1st half', half2: '2nd half', game: 'Game'
   };
   document.documentElement.lang = ja ? 'ja' : 'en';
   document.title = text.title + ' | ' + text.app;
   byId('app-name').textContent = text.app;
   byId('privacy').textContent = text.privacy;
+  byId('get-app-before').textContent = text.getAppBefore;
+  byId('get-app-after').textContent = text.getAppAfter;
 
   function byId(id) { return document.getElementById(id); }
   function el(tag, value, className) {
