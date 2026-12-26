@@ -673,3 +673,25 @@ html[data-phase=dawn] .mail-btn:hover,html[data-phase=dusk] .mail-btn:hover,html
 @media (max-width:640px){
   .app-sibling{order:0;flex-basis:100%;text-align:center}
 }
+
+/* トップの空が本物のデータで動いていることを伝える1行（hero.js が、天気が取れたときだけ出す） */
+.hero .hero-live{font-size:14px;line-height:1.8;max-width:640px;min-height:1.8em}
+
+/* 事業内容の下：代表が手がけてきたもの（くわしい文は、会社概要の「代表について」） */
+.record{display:grid;grid-template-columns:280px minmax(0,1fr) auto;gap:16px 40px;align-items:start;padding:32px 0 0;border-top:1px solid var(--line)}
+.record h3{font-size:22px;font-weight:700;line-height:1.5}
+.record ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.record li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:8px;font-size:15px;line-height:1.8;color:var(--sub)}
+.record li b{color:var(--accent);font-size:16px}
+.record-link{font-weight:700;font-size:15px;line-height:1.8;text-underline-offset:3px;white-space:nowrap}
+.representative{scroll-margin-top:24px}
+@media (max-width:960px){.record{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .hero .hero-live{font-size:13px;margin-top:-12px;min-height:3.6em}
+  .record{padding-top:28px}
+  .record ul{grid-template-columns:minmax(0,1fr);gap:12px}
+  /* 横に送る一覧：いくつあるかを、カードの右上に出す */
+  .web .service-list{counter-reset:svc}
+  .web .service{counter-increment:svc}
+  .web .service::before{content:counter(svc) " / " var(--n);position:absolute;top:28px;right:24px;font-size:13px;line-height:1.6;color:var(--sub);font-variant-numeric:tabular-nums}
+}

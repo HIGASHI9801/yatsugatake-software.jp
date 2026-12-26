@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>合同会社八ヶ岳ソフトウェア開発</title>
+<title>合同会社八ヶ岳ソフトウェア開発｜山梨県北杜市のアプリ開発・ソフトウェア開発支援</title>
 <meta name="description" content="山梨県北杜市を拠点に、モバイルアプリの開発と、ソフトウェア開発の技術支援を手がけています。">
 <meta property="og:title" content="合同会社八ヶ岳ソフトウェア開発">
 <meta property="og:description" content="山梨県北杜市を拠点に、モバイルアプリの開発と、ソフトウェア開発の技術支援を手がけています。">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=20261220a">
+<link rel="stylesheet" href="style.css?v=20261225a">
 </head>
 <body>
 
@@ -64,6 +64,8 @@
 <a href="#contact" class="btn btn-primary">お問い合わせ</a>
 <a href="#services" class="btn btn-ghost">事業内容を見る</a>
 </div>
+<!-- 天気が取れたときだけ、hero.js が文を入れる（場所は先に空けておく。あとから入って下がずれないように） -->
+<p class="hero-live"></p>
 </div>
 <svg class="mountains" viewBox="0 0 1280 200" preserveAspectRatio="none" fill="none" aria-hidden="true">
 <path d="M0 200 L0 150 L180 120 L320 150 L520 60 L600 110 L700 30 L790 90 L880 50 L1020 140 L1160 110 L1280 140 L1280 200 Z" fill="#c9d5e2"/>
@@ -166,6 +168,16 @@
 <p>お客様の開発チームに加わり、設計・実装から技術選定、開発の進め方の改善まで支援します。長期のプロジェクトにも対応します。</p>
 </div>
 </div>
+<div class="record">
+<h3 class="mincho">代表が手がけてきたもの</h3>
+<ul>
+<li><b>約15年</b>スマートフォンの黎明期からのアプリ開発</li>
+<li><b>ゲーム</b>大手ゲーム会社のスマートフォンゲーム、家庭用ゲーム機（PlayStation 4・Xbox）向けのタイトル</li>
+<li><b>業務</b>大手メーカーの業務アプリ</li>
+<li><b>経営</b>開発会社を共同創業し、取締役として約10年</li>
+</ul>
+<a class="record-link" href="#representative">代表について</a>
+</div>
 </div>
 </section>
 
@@ -199,7 +211,8 @@
 <h2 class="mincho">公開中のWebサービス</h2>
 <p class="phrase">ちょっと<wbr>面白いと<wbr>思える<wbr>サービスを<wbr>運営しています。</p>
 </div>
-<ul class="service-list">
+<!-- --n はサービスの数。足したら直す（スマホの「1 / 4」に使う） -->
+<ul class="service-list" style="--n:'4'">
 <li class="service">
 <div class="service-body">
 <div class="service-head">
@@ -345,7 +358,7 @@
 <dt>所在地</dt><dd>〒407-0301 山梨県北杜市高根町清里3545-1<br>清里フォーレスト 102号室</dd>
 <dt>事業内容</dt><dd>モバイルアプリ開発<br>ソフトウェア開発技術支援</dd>
 </dl>
-<div class="representative">
+<div class="representative" id="representative">
 <h3 class="mincho">代表について</h3>
 <p class="rep-name">代表社員　東 保伸<span>（ひがし やすのぶ）</span></p>
 <p>スマートフォンの黎明期からアプリ開発に携わり、開発歴は約15年。ソーシャルゲームプラットフォーム向けのアプリ、大手ゲーム会社のスマートフォンゲーム、家庭用ゲーム機（PlayStation 4・Xbox）向けのタイトル、大手メーカーの業務アプリまで、娯楽から業務の現場まで幅広く手がけてきました。</p>
@@ -385,6 +398,6 @@ info@yatsugatake-software.jp
 
 <script src="stars.js?v=20261208v" defer></script>
 <script src="trains.js?v=20261209g" defer></script>
-<script src="hero.js?v=20261219a" defer></script>
+<script src="hero.js?v=20261225a" defer></script>
 </body>
 </html>

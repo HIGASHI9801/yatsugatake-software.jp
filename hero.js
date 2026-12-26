@@ -52,6 +52,13 @@
     else credit.hidden = true;
   }
 
+  // この景色が本物のデータで動いていることを、1行で伝える。天気が取れたときだけ出す（取れないときは本物の空ではないため）
+  const live = hero.querySelector(".hero-live");
+  function setLive(sky, trainsRun) {
+    live.textContent = sky?.source && sky?.station
+      ? `この空は、いまの八ヶ岳です。天気・月・星${trainsRun ? "・列車" : ""}は、実際のデータで動いています。` : "";
+  }
+
   // 季節（日本時間の月）。4月は桜、7〜8月はひまわり、10〜11月はカラマツの黄金色、12〜3月は葉が落ちる
   function seasonOf() {
     const q = new URLSearchParams(location.search).get("season");
@@ -388,11 +395,14 @@
       text.textContent = s.text;
       setSky(s.sky);
       setScene(s);
+      // 列車が走るのは、時刻表のある駅にいて、時刻表の期限の内だけ
+      setLive(s.sky, ttRuns.length > 0 && jstNow().toISOString().slice(0, 10) <= (TT?.validUntil || "0000"));
     } catch {
       setScene(null);
       hero.dataset.mood = "waiting";
       text.textContent = "やつぼしは、どこかで待っています";
       setSky(null);
+      setLive(null);
     }
     caption.hidden = false;
   }
